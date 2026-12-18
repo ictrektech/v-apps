@@ -1,6 +1,7 @@
 (() => {
   const button = document.getElementById('language')
   const mail = document.querySelector('#manual a[href^="mailto:"]')
+  const recipient = mail.href.split('?')[0]
   const guides = document.querySelectorAll('#manual .actions a')
   const texts = Array.from(document.querySelectorAll('[data-en]'), node =>
     [node, node instanceof HTMLMetaElement ? node.content : node.innerHTML])
@@ -22,7 +23,9 @@
     button.setAttribute('aria-label', english ? '切换至中文' : 'Switch to English')
     guides.forEach((a, i) => a.classList.toggle('primary', i === Number(english)))
     const subject = english ? 'VAI user guide password request' : '咨询 VAI 应用使用手册访问密码'
-    mail.href = 'mailto:' + mail.textContent + '?subject=' + encodeURIComponent(subject)
+    mail.href = recipient + '?subject=' + encodeURIComponent(subject)
+    document.querySelector('#vos a[href^="mailto:"]').href = mail.href
+    document.querySelector('#vos .guide-actions a').href = guides[Number(english)].href
     window.dispatchEvent(new Event('vai-language'))
   }
   button.onclick = () => {

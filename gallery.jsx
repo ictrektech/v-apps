@@ -44,7 +44,8 @@ function GuideLink({name,en}){
  const lang=Number(en)
  const manual=document.querySelectorAll('#manual .actions a')[lang].href
  const label=en?'User guide':'使用说明'
- return <a className="guide-link" href={manual+'#'+chapters[name][lang]} target="_blank" rel="noopener" aria-label={name+' '+label}>{label} ↗</a>
+ const mail=document.querySelector('#manual a[href^="mailto:"]')
+ return <span className="guide-actions"><a className="guide-link" href={manual+'#'+chapters[name][lang]} target="_blank" rel="noopener" aria-label={name+' '+label}>{label} ↗</a><a className="guide-link" href={mail.href}>{mail.textContent}</a></span>
 }
 function Gallery({items,en}){
  const isPlatform=items===platform
