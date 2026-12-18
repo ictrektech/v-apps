@@ -82,3 +82,6 @@ section>p,.gallery p{max-width:min(90%,735px);text-wrap:pretty}
 .scenes button:hover{background:#dceaff}
 .scenes button[aria-pressed=true]{background:#005bb9;color:white}
 @media(max-width:850px){.scenes button{min-width:29%;font-size:15px;padding:10px 6px}.scenes span{font-size:12px}}
+@media(min-width:1050px){.scenes{max-width:1150px}.scenes button{flex:1;min-width:0}}
+@media(max-width:1049px){.scenes{max-width:680px}.scenes button{min-width:22%}}
+@media(max-width:600px){.scenes button{min-width:29%;flex:auto}.scenes button:nth-child(-n+2){min-width:45%}}
