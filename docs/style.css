@@ -82,6 +82,9 @@ section>p,.gallery p{max-width:min(90%,735px);text-wrap:pretty}
 .scenes button:hover{background:#dceaff}
 .scenes button[aria-pressed=true]{background:#005bb9;color:white}
 @media(max-width:850px){.scenes button{min-width:29%;font-size:15px;padding:10px 6px}.scenes span{font-size:12px}}
-@media(min-width:1050px){.scenes{max-width:1150px}.scenes button{flex:1;min-width:0}}
-@media(max-width:1049px){.scenes{max-width:680px}.scenes button{min-width:22%}}
-@media(max-width:600px){.scenes button{min-width:29%;flex:auto}.scenes button:nth-child(-n+2){min-width:45%}}
+.scenes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:1120px}
+.scenes button{min-width:0}
+.gallery blockquote{max-width:780px;margin:0 auto 28px;padding:18px 24px;border-radius:18px;background:#ffffffce;text-align:left;font-size:17px;box-shadow:0 6px 24px #16407c0c}
+.gallery blockquote strong{display:inline-block;color:#004fa8;margin-right:12px}
+@media(max-width:900px){.scenes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.scenes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.scenes button{font-size:14px;padding:10px 2px}.gallery blockquote{font-size:15px;padding:14px}}

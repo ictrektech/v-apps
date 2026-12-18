@@ -2,8 +2,8 @@ import React,{useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {SegmentedControl} from 'glisse'
 const desktop=[
- ['code-vos','ViviCode','ViviCode · 直接管理 VOS 主机上的应用','打开「VOS 主机」，展开已连接设备的应用列表。选中服务后，用 Inspect 检查运行状态，确认需要恢复服务时再用 Restart 重启。'],
- ['chamber-vos','ViviChamber','ViviChamber · 查看设备能调用哪些模型','在「文件 → VOS 主机」中展开 V-Scheduler，查看这台设备提供的图像生成、OCR 和语音识别模型。回到对话，输入 @ 选择对应的主机应用。'],
+ ['code-chat','ViviCode','ViviCode · 在对话中检查 VOS 推理服务','在任务框输入 @，选中 VOS 主机的 V-Scheduler，再描述要检查的项目。图中示例只请求诊断，不更改设备配置。','请检查这台 VOS 设备的推理服务，列出正在运行的模型和显存占用。只做诊断，不修改配置。'],
+ ['chamber-chat','ViviChamber','ViviChamber · 从 VOS 知识库整理会议待办','在项目对话里输入 @，选择已连接主机的 HybRAG 知识库。用自然语言说明需要哪些信息，并要求附上出处。','请从 VOS 知识库中查找上周的项目会议记录，整理待办事项、负责人和截止日期，并附上原文引用。'],
 ]
 const platform=[
  ['harness','智能体工作台','v-harness · 让智能体接手重复工作','在自己的 VOS 账户下配置模型、插件和定时任务。以自媒体工作台为例，把灵感交给助手整理成稿，再安排发布日程。还可以通过 IM 机器人接收任务，使用 MCP 连接器调用工具。'],
@@ -12,20 +12,27 @@ const platform=[
  ['voice','语音处理','V-Voice · 从录音到文字和配音','上传音频生成转写稿，或选择音色把文字合成为语音。也可以打开实时对话，用中文或英文直接交流。'],
  ['note','个人笔记','V-Note · 整理项目资料','导入 Office 文档和 PDF，按笔记本归档。用标签和搜索找回资料，在编辑器里继续整理表格与项目记录。'],
  ['studio','图像生成','Image Studio · 同一条提示词，两种生成效果','并排比较生成结果，对照模型、采样步数和随机种子，找到适合的图像设置。'],
- ['scheduler','模型部署','V-Scheduler · 部署本地模型','在 VOS 中拉取模型权重，查看下载状态，再选择计算节点部署推理服务。']
+ ['meeting','离线会议','Meeting · 在本地整理会议记录','录制会议或上传音视频。在本机配置好转写和纪要模型后，即可离线生成带时间轴的文字稿、会议纪要和思维导图。'],
+ ['track','人形轨迹','Person Track · 跨摄像机回看行人轨迹','在支持的算能 BM1688 设备上接入 VMS 相机，按规则关联各相机的行人轨迹，通过事件和视频回看经过的区域。下图为流程示意。'],
+ ['inference','模型推理','V-Scheduler · 部署和管理推理服务','选择模型和计算节点，启动推理服务供 VOS 应用调用。在部署列表中查看运行状态、健康检查结果和失败原因。'],
+ ['scheduler','权重管理','V-Scheduler · 管理本地模型权重','从模型仓库拉取权重或导入压缩包，跟踪下载进度。查看已就绪的模型、文件大小和共享路径，再选择需要部署的权重。'],
+ ['gitea','代码托管','Gitea · 在 VOS 上协作开发','用组织和仓库管理项目，提交代码、跟踪问题并评审合并请求。在组织或仓库设置中配置 Actions，交给自托管运行器执行。'],
+ ['garm','自动构建','GARM · 管理自托管运行器','连接 Gitea，将组织或仓库注册到 GARM，创建运行器池。提交代码触发 Actions 后，在运行器列表查看实例状态。']
 ]
 function Gallery({apps,group}){
  const lightbox=React.useRef(null)
  const [key,set]=useState(apps[0][0])
- const [,name,title,body]=apps.find(([id])=>id===key)
+ const src=key==='track'?'track.svg':key+'.webp'
+ const [,name,title,body,prompt]=apps.find(([id])=>id===key)
  return <>
  {apps===platform ? <div className="scenes" role="group" aria-label={group}>
  {apps.map(([id,label,title])=><button key={id} aria-pressed={key===id} onClick={()=>set(id)}>{label}<span>{title.split(' · ')[0]}</span></button>)}
  </div> : <SegmentedControl aria-label={group} size={matchMedia("(max-width: 600px)").matches?"sm":"lg"} value={key} onValueChange={set} items={apps.map(([value,label])=>({value,label}))}/>}
  <h3>{title}</h3><p>{body}</p>
- <button className="shot" aria-label={'放大 '+name+' 界面'} onClick={()=>lightbox.current.showModal()}><img key={key} src={key+'.webp'} alt={name+' 应用界面'}/></button>
- <div className="zoom"><button onClick={()=>lightbox.current.showModal()}>全屏预览</button><a href={key+'.webp'} target="_blank" rel="noopener">查看原图 ↗</a></div>
- <dialog ref={lightbox} aria-label={name} onClick={e=>e.currentTarget.close()}><button aria-label="关闭">×</button><img src={key+'.webp'} alt={name+' 应用界面'}/></dialog></>
+ {prompt && <blockquote><strong>{key==='code-chat'?'@ V-Scheduler':'@ HybRAG'}</strong>{prompt}</blockquote>}
+ <button className="shot" aria-label={'放大 '+name+' 界面'} onClick={()=>lightbox.current.showModal()}><img key={key} src={src} alt={key==='track'?'跨摄像机轨迹示意':name+' 应用界面'}/></button>
+ <div className="zoom"><button onClick={()=>lightbox.current.showModal()}>全屏预览</button><a href={src} target="_blank" rel="noopener">查看原图 ↗</a></div>
+ <dialog ref={lightbox} aria-label={name} onClick={e=>e.currentTarget.close()}><button aria-label="关闭">×</button><img src={src} alt={key==='track'?'跨摄像机轨迹示意':name+' 应用界面'}/></dialog></>
 }
 createRoot(document.querySelector('#gallery')).render(<Gallery apps={desktop} group="桌面客户端"/>)
 createRoot(document.querySelector("#platform")).render(<Gallery apps={platform} group="VAI Apps 平台能力"/>)
