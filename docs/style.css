@@ -31,8 +31,8 @@ h3{font-size:27px;letter-spacing:-.025em;margin-top:30px}
 #apps{background:radial-gradient(ellipse at 50% 75%,#a9bcfa,transparent 65%),linear-gradient(#fafbfd,#e0ecff)}
 #gallery{padding:32px 5% 0}
 #gallery p{margin:6px auto 32px}
-.shot{position:relative;display:block;width:min(940px,100%);aspect-ratio:1.74;margin:auto;border:0;padding:0;overflow:hidden;border-radius:18px;box-shadow:0 24px 58px #182c5c33;background:white}
-.shot img{width:100%;height:100%;display:block;object-fit:cover;object-position:top;animation:appear .35s}
+.shot{position:relative;display:block;width:min(1160px,100%);margin:auto;border:0;padding:0;overflow:hidden;border-radius:18px;box-shadow:0 24px 58px #182c5c33;background:white}
+.shot img{width:100%;height:auto;display:block;object-fit:contain;animation:appear .35s}
 .shot span,dialog button{position:absolute;bottom:15px;right:15px;background:#222b;color:white;border:1px solid #fff5;border-radius:50%;width:42px;line-height:40px;font-size:22px}
 dialog{padding:0;border:0;background:none;max-width:96vw;max-height:96vh}
 dialog::backdrop{background:#080a11dd;backdrop-filter:blur(14px)}
@@ -50,7 +50,7 @@ article div a:hover{background:#dbeaff}
 article>a{font-size:14px}
 #manual{background:#f5f6f8}
 #manual .actions{justify-content:center;margin-top:30px}
-@keyframes appear{from{opacity:.6;transform:scale(.99)}}
+@keyframes appear{from{opacity:.6;}}
 @media(max-width:760px){
 nav{gap:14px;font-size:13px;width:94%}nav strong{padding-left:9px;margin-left:-6px;font-size:16px}nav img{width:74px}nav .primary{padding:4px 11px}
 section{padding:58px 0}.hero{text-align:center}.hero .wrap{padding:48px 0 calc(72vw + 52px)}.hero:before{width:100%;left:0;top:auto;height:78vw;mask-image:linear-gradient(transparent,#000 15%,#000 84%,transparent)}.caption{right:0;left:0;bottom:12px}
@@ -60,3 +60,7 @@ section{padding:58px 0}.hero{text-align:center}.hero .wrap{padding:48px 0 calc(7
 article div{display:grid;grid-template-columns:1fr 1fr;gap:7px}article div a{font-size:13px;padding:12px 2px;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.zoom{display:flex;gap:24px;justify-content:center;margin-top:24px;color:#064aa1;font-size:15px}
+.zoom button{font:inherit;background:none;border:none;color:inherit;padding:0}
+.shot{cursor:zoom-in;border-radius:8px}
+@media(max-width:520px){#gallery>div:first-child{max-width:100%;--lg-font-size:11px}#gallery>div:first-child *{font-size:11px;letter-spacing:-.4px}}
