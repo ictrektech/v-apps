@@ -1,0 +1,45 @@
+const snapshot = 
+{
+  "ViviChamber": {
+    "tag_name": "v2.10.2-vos.04",
+    "assets": [
+      {
+        "name": "openchamber_2.10.2-vos.04_pull.tar",
+        "browser_download_url": "https://github.com/ictrektech/ViviChamber/releases/download/v2.10.2-vos.04/openchamber_2.10.2-vos.04_pull.tar"
+      },
+      {
+        "name": "ViviChamber-2.10.2-vos.04-mac-arm64.dmg",
+        "browser_download_url": "https://github.com/ictrektech/ViviChamber/releases/download/v2.10.2-vos.04/ViviChamber-2.10.2-vos.04-mac-arm64.dmg"
+      },
+      {
+        "name": "ViviChamber-2.10.2-vos.04-mac-x64.dmg",
+        "browser_download_url": "https://github.com/ictrektech/ViviChamber/releases/download/v2.10.2-vos.04/ViviChamber-2.10.2-vos.04-mac-x64.dmg"
+      },
+      {
+        "name": "ViviChamber-2.10.2-vos.04-win-x64.exe",
+        "browser_download_url": "https://github.com/ictrektech/ViviChamber/releases/download/v2.10.2-vos.04/ViviChamber-2.10.2-vos.04-win-x64.exe"
+      }
+    ]
+  },
+  "ViviCode": {
+    "tag_name": "v4.2.0-vos.26",
+    "assets": [
+      {
+        "name": "ViviCode-4.2.0-vos.26-mac-arm64.dmg",
+        "browser_download_url": "https://github.com/ictrektech/ViviCode/releases/download/v4.2.0-vos.26/ViviCode-4.2.0-vos.26-mac-arm64.dmg"
+      },
+      {
+        "name": "ViviCode-4.2.0-vos.26-mac-x64.dmg",
+        "browser_download_url": "https://github.com/ictrektech/ViviCode/releases/download/v4.2.0-vos.26/ViviCode-4.2.0-vos.26-mac-x64.dmg"
+      },
+      {
+        "name": "ViviCode-4.2.0-vos.26-win-x64.exe",
+        "browser_download_url": "https://github.com/ictrektech/ViviCode/releases/download/v4.2.0-vos.26/ViviCode-4.2.0-vos.26-win-x64.exe"
+      },
+      {
+        "name": "zcode_4.2.0-vos.26_pull.tar",
+        "browser_download_url": "https://github.com/ictrektech/ViviCode/releases/download/v4.2.0-vos.26/zcode_4.2.0-vos.26_pull.tar"
+      }
+    ]
+  }
+}

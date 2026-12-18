@@ -1,0 +1,62 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#16171b;text-align:center}
+a{color:inherit;text-decoration:none}
+a:hover{color:#60aaff}
+a,button{transition:transform .2s,color .2s,background .2s;cursor:pointer}
+button:active,.actions a:active{transform:scale(.97)}
+header{background:#040508dc;color:white;backdrop-filter:blur(22px);position:sticky;top:0;z-index:4}
+.wrap,nav{width:min(1100px,89%);margin:auto}
+nav,.actions,article div{display:flex;align-items:center;gap:30px}
+nav{height:62px;font-size:14px}
+nav img{display:block}
+nav strong{margin-right:auto;border-left:1px solid #555;padding-left:20px;margin-left:-10px;font-size:19px;line-height:1.1}
+.primary,article div a{border-radius:40px;padding:11px 23px;background:#0877ed;color:white;font-weight:500}
+.primary:hover{background:#2288ff;color:white}
+nav .primary{padding:4px 17px}
+section{padding:90px 0}
+.hero,#compute{background:#030305;color:white}
+.hero{position:relative;overflow:hidden;padding:0;text-align:left}
+.hero:before{content:"";position:absolute;inset:0;background:url(5.webp) center/cover no-repeat;width:min(96vw,1150px);left:calc(50% - min(24vw,270px));mask-image:linear-gradient(90deg,transparent,#000 25%,#000 80%,transparent)}
+.hero .wrap{position:relative;padding:clamp(105px,10vw,155px) 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(68px,7vw,105px);line-height:1.08;letter-spacing:-.05em}
+h1 span{font-size:.62em;letter-spacing:-.035em;background:linear-gradient(115deg,#f7fbff,#85b4ff);background-clip:text;color:transparent}
+p{color:#656973;font-size:18px;line-height:1.75;margin:14px auto 0}
+.hero p,#compute p{color:#b5bac7}
+.hero p{margin:25px 0 34px}
+.caption{position:absolute;bottom:22px;right:1%;color:#adb5c7;font-size:13px}
+h2{font-size:clamp(32px,4vw,53px);line-height:1.22;letter-spacing:-.04em}
+h3{font-size:27px;letter-spacing:-.025em;margin-top:30px}
+#apps{background:radial-gradient(ellipse at 50% 75%,#a9bcfa,transparent 65%),linear-gradient(#fafbfd,#e0ecff)}
+#gallery{padding:32px 5% 0}
+#gallery p{margin:6px auto 32px}
+.shot{position:relative;display:block;width:min(940px,100%);aspect-ratio:1.74;margin:auto;border:0;padding:0;overflow:hidden;border-radius:18px;box-shadow:0 24px 58px #182c5c33;background:white}
+.shot img{width:100%;height:100%;display:block;object-fit:cover;object-position:top;animation:appear .35s}
+.shot span,dialog button{position:absolute;bottom:15px;right:15px;background:#222b;color:white;border:1px solid #fff5;border-radius:50%;width:42px;line-height:40px;font-size:22px}
+dialog{padding:0;border:0;background:none;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:#080a11dd;backdrop-filter:blur(14px)}
+dialog img{max-width:95vw;max-height:94vh;display:block}
+dialog button{top:10px;bottom:auto}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
+.pair img{width:100%;border-radius:20px}
+.pair p{max-width:445px;text-align:left}
+article{border-top:1px solid #ddd;margin-top:40px;text-align:left}
+small{font-size:14px;color:#626776;font-weight:400;letter-spacing:0}
+article div{gap:12px;flex-wrap:wrap;margin:18px 0}
+article a,#manual a:not(.primary){color:#0565bf}
+article div a{background:#eef5ff}
+article div a:hover{background:#dbeaff}
+article>a{font-size:14px}
+#manual{background:#f5f6f8}
+#manual .actions{justify-content:center;margin-top:30px}
+@keyframes appear{from{opacity:.6;transform:scale(.99)}}
+@media(max-width:760px){
+nav{gap:14px;font-size:13px;width:94%}nav strong{padding-left:9px;margin-left:-6px;font-size:16px}nav img{width:74px}nav .primary{padding:4px 11px}
+section{padding:58px 0}.hero{text-align:center}.hero .wrap{padding:48px 0 calc(72vw + 52px)}.hero:before{width:100%;left:0;top:auto;height:78vw;mask-image:linear-gradient(transparent,#000 15%,#000 84%,transparent)}.caption{right:0;left:0;bottom:12px}
+.actions{justify-content:center;gap:18px}p{font-size:15px}.hero p{margin:18px 0 24px}
+.pair{grid-template-columns:1fr}.pair h3{margin-top:10px}
+#gallery{padding:26px 3% 0}#gallery p{max-width:90%}.shot{border-radius:10px}.shot span{bottom:5px;right:5px}
+article div{display:grid;grid-template-columns:1fr 1fr;gap:7px}article div a{font-size:13px;padding:12px 2px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
