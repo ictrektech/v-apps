@@ -2,13 +2,13 @@ import React,{useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {SegmentedControl} from 'glisse'
 const apps=[
- ['code','ViviCode','给开发任务配上合适的工具','在插件市场启用 PDF、表格或演示文稿工具，在项目中让 AI 协助编写代码、整理数据和生成文档。'],
- ['chamber','ViviChamber','从项目开始一次对话','打开工作区，选择模型和智能体，描述任务，在同一窗口跟进执行过程。'],
+ ['vivicode-market','ViviCode','给开发任务配上合适的工具','在插件市场启用 PDF、表格或演示文稿工具，在项目中让 AI 协助编写代码、整理数据和生成文档。'],
+ ['vivichamber-workspace','ViviChamber','从项目开始一次对话','打开工作区，选择模型和智能体，描述任务，在同一窗口跟进执行过程。'],
  ['studio','Image Studio','同一条提示词，两种生成效果','并排比较生成结果，对照模型、采样步数和随机种子，找到适合的图像设置。'],
  ['scheduler','V-Scheduler','让应用用上本地模型','在 VOS 中拉取模型权重，查看下载状态，再选择计算节点部署推理服务。']
 ]
 function Gallery(){
- const [key,set]=useState('code')
+ const [key,set]=useState('vivicode-market')
  const [,name,title,body]=apps.find(([id])=>id===key)
  return <>
  <SegmentedControl aria-label="应用预览" size={matchMedia("(max-width: 600px)").matches?"sm":"lg"} value={key} onValueChange={set} items={apps.map(([value,label])=>({value,label}))}/>
