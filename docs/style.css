@@ -115,3 +115,4 @@ html[lang=en] #manual .actions{flex-direction:row-reverse}
  html[lang=en] article div a{font-size:12px}
  html[lang=en] .actions{gap:10px;font-size:14px}
 }
+.example-label{display:block;margin-bottom:8px;font-size:15px;font-weight:600;color:#37465d}

@@ -2,8 +2,8 @@ import React,{useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {SegmentedControl} from 'glisse'
 const desktop=[
- ['code-chat','ViviCode','ViviCode · 在对话中检查 VOS 推理服务','在任务框输入 @，选中 VOS 主机的 V-Scheduler，再描述要检查的项目。图中示例只请求诊断，不更改设备配置。','请检查这台 VOS 设备的推理服务，列出正在运行的模型和显存占用。只做诊断，不修改配置。'],
- ['chamber-chat','ViviChamber','ViviChamber · 从 VOS 知识库整理会议待办','在项目对话里输入 @，选择已连接主机的 HybRAG 知识库。用自然语言说明需要哪些信息，并要求附上出处。','请从 VOS 知识库中查找上周的项目会议记录，整理待办事项、负责人和截止日期，并附上原文引用。'],
+ ['code-chat','ViviCode','ViviCode · 编程、办公与任务自动化','在 ViviCode 里，你可以让 Agent 阅读项目代码、实现功能、排查错误，也可以用插件处理表格、撰写报告和制作演示文稿，或设置定时任务。连接 VOS 后，还能调用主机上的模型和应用，检查设备状态并协助修复故障。','请检查这台 VOS 设备的推理服务，列出正在运行的模型和显存占用。只做诊断，不修改配置。'],
+ ['chamber-chat','ViviChamber','ViviChamber · 多项目与多智能体工作区','在 ViviChamber 里，你可以按项目管理对话，选择模型和智能体来编写代码、审查改动、检索资料和整理文档。连接 VOS 后，还能调用主机上的模型和应用，管理设备并排查故障。','请从 VOS 知识库中查找上周的项目会议记录，整理待办事项、负责人和截止日期，并附上原文引用。'],
 ]
 const platform=[
  ['harness','智能体工作台','v-harness · 让智能体接手重复工作','在自己的 VOS 账户下配置模型、插件和定时任务。以自媒体工作台为例，把灵感交给助手整理成稿，再安排发布日程。还可以通过 IM 机器人接收任务，使用 MCP 连接器调用工具。'],
@@ -20,8 +20,8 @@ const platform=[
  ['garm','自动构建','GARM · 管理自托管运行器','连接 Gitea，将组织或仓库注册到 GARM，创建运行器池。提交代码触发 Actions 后，在运行器列表查看实例状态。']
 ]
 const translations = {
- 'code-chat':['ViviCode','ViviCode · Check VOS inference services in chat','Type @ in the task box, select V-Scheduler on your VOS host and describe what to check. This example requests a read-only diagnosis.','Check the inference services on this VOS device. List running models and GPU memory usage without changing any settings.'],
- 'chamber-chat':['ViviChamber','ViviChamber · Turn meeting notes into action items','Type @ in a project conversation and choose HybRAG on your VOS host. Describe what you need and ask for citations.','Find last week’s project meeting notes in the VOS knowledge base. List action items, owners and deadlines with references to the original notes.'],
+ 'code-chat':['ViviCode','ViviCode · Coding, documents and automation','Ask ViviCode to read your codebase, implement features and debug issues. Use plugins to work with spreadsheets, write reports and create presentations, or schedule recurring tasks. Connect to VOS to run models, call apps, check device health and troubleshoot problems.','Check the inference services on this VOS device. List running models and GPU memory usage without changing any settings.'],
+ 'chamber-chat':['ViviChamber','ViviChamber · A workspace for projects and agents','Organize conversations by project in ViviChamber. Choose models and agents to write code, review changes, research topics and organize documents. Connect to VOS to run models, call apps, manage devices and troubleshoot issues.','Find last week’s project meeting notes in the VOS knowledge base. List action items, owners and deadlines with references to the original notes.'],
  harness:['AI agents','v-harness · Automate recurring work','Configure models, plugins and scheduled tasks under your VOS account. In the creator workspace, turn ideas into drafts and plan a publishing schedule. Receive tasks through messaging bots and connect tools via MCP.'],
  office:['Office','V-Office · Start with a template','Choose a Word, Excel or PowerPoint template in your browser to create reports, spreadsheets and slides. Preview and edit existing files directly in VOS.'],
  hybrag:['Knowledge','HybRAG · Trace answers to their sources','Import documents and meeting transcripts into a knowledge base. Read the cited passages or follow an audio citation to replay the relevant recording.'],
@@ -49,7 +49,11 @@ function Gallery({items,en}){
  {apps.map(([id,label,title])=><button key={id} aria-pressed={key===id} onClick={()=>set(id)}>{label}<span>{title.split(' · ')[0]}</span></button>)}
  </div> : <SegmentedControl aria-label={group} size={matchMedia("(max-width: 600px)").matches?"sm":"lg"} value={key} onValueChange={set} items={apps.map(([value,label])=>({value,label}))}/>}
  <h3>{title}</h3><p>{body}</p>
- {prompt && <blockquote><strong>{key==='code-chat'?'@ V-Scheduler':'@ HybRAG'}</strong>{prompt}</blockquote>}
+ {prompt && <blockquote>
+   <span className="example-label">{en?'Example':'使用示例'} · {key==='code-chat'
+     ? (en?'Check VOS inference services':'检查 VOS 推理服务')
+     : (en?'Find action items in meeting notes':'从会议记录整理待办')}</span>
+   <strong>{key==='code-chat'?'@ V-Scheduler':'@ HybRAG'}</strong>{prompt}</blockquote>}
  <button className="shot" aria-label={(en?'Enlarge ':'放大 ')+alt} onClick={()=>lightbox.current.showModal()}><img key={key} src={src} alt={alt}/></button>
  <div className="zoom"><button onClick={()=>lightbox.current.showModal()}>{en?'Full screen':'全屏预览'}</button><a href={src} target="_blank" rel="noopener">{en?'Original image ↗':'查看原图 ↗'}</a></div>
  <dialog ref={lightbox} aria-label={name} onClick={e=>e.currentTarget.close()}><button aria-label={en?'Close':'关闭'}>×</button><img src={src} alt={alt}/></dialog></>
