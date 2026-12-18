@@ -19,20 +19,48 @@ const platform=[
  ['gitea','代码托管','Gitea · 在 VOS 上协作开发','用组织和仓库管理项目，提交代码、跟踪问题并评审合并请求。在组织或仓库设置中配置 Actions，交给自托管运行器执行。'],
  ['garm','自动构建','GARM · 管理自托管运行器','连接 Gitea，将组织或仓库注册到 GARM，创建运行器池。提交代码触发 Actions 后，在运行器列表查看实例状态。']
 ]
-function Gallery({apps,group}){
+const translations = {
+ 'code-chat':['ViviCode','ViviCode · Check VOS inference services in chat','Type @ in the task box, select V-Scheduler on your VOS host and describe what to check. This example requests a read-only diagnosis.','Check the inference services on this VOS device. List running models and GPU memory usage without changing any settings.'],
+ 'chamber-chat':['ViviChamber','ViviChamber · Turn meeting notes into action items','Type @ in a project conversation and choose HybRAG on your VOS host. Describe what you need and ask for citations.','Find last week’s project meeting notes in the VOS knowledge base. List action items, owners and deadlines with references to the original notes.'],
+ harness:['AI agents','v-harness · Automate recurring work','Configure models, plugins and scheduled tasks under your VOS account. In the creator workspace, turn ideas into drafts and plan a publishing schedule. Receive tasks through messaging bots and connect tools via MCP.'],
+ office:['Office','V-Office · Start with a template','Choose a Word, Excel or PowerPoint template in your browser to create reports, spreadsheets and slides. Preview and edit existing files directly in VOS.'],
+ hybrag:['Knowledge','HybRAG · Trace answers to their sources','Import documents and meeting transcripts into a knowledge base. Read the cited passages or follow an audio citation to replay the relevant recording.'],
+ voice:['Speech','V-Voice · Transcribe and narrate','Upload audio for transcription or choose a voice to read text aloud. Start a live conversation in English or Chinese.'],
+ note:['Notes','V-Note · Organize project materials','Import Office documents and PDFs into notebooks. Find them with tags and search, then edit tables and project notes.'],
+ studio:['Images','Image Studio · Choose an image model','Browse local and connected models by capability. Generate images from a prompt, then compare results side by side with their sampling steps and seeds.'],
+ meeting:['Meetings','Meeting · Process meetings offline','Record a meeting or upload audio or video. With local transcription and summarization models configured, generate timestamped transcripts, minutes and mind maps offline.'],
+ track:['Tracking','Person Track · Review movement across cameras','Connect VMS cameras on supported Sophon BM1688 hardware. Match tracks across cameras using rules, then review events and footage. The diagram illustrates the workflow.'],
+ inference:['Inference','V-Scheduler · Manage inference services','Check which inference services are online, select a compute node and start a model for VOS apps. Review health checks and failures in the deployment list.'],
+ scheduler:['Weights','V-Scheduler · Manage local model weights','Download weights from a model repository or import an archive. Track progress, check file sizes and shared paths, then select weights for deployment.'],
+ gitea:['Git hosting','Gitea · Collaborate on code in VOS','Manage projects in organizations and repositories, commit code, track issues and review pull requests. Configure Actions to run on self-hosted runners.'],
+ garm:['CI runners','GARM · Manage self-hosted runners','Connect Gitea, register an organization or repository and create a runner pool. Monitor runners as commits trigger Actions workflows.']
+}
+function Gallery({items,en}){
+ const isPlatform=items===platform
+ const group=isPlatform?(en?'VAI Apps features':'VAI Apps 平台能力'):(en?'Desktop clients':'桌面客户端')
+ const apps=en?items.map(([id])=>[id,...translations[id]]):items
  const lightbox=React.useRef(null)
  const [key,set]=useState(apps[0][0])
- const src=key==='track'?'track.svg':key+'.webp'
+ const src=key==='track'?(en?'track-en.svg':'track.svg'):(en&&key!=='gitea'?'en/':'')+key+'.webp'
  const [,name,title,body,prompt]=apps.find(([id])=>id===key)
+ const alt=key==='track'?(en?'Cross-camera tracking diagram':'跨摄像机轨迹示意'):(en?name+' interface':name+' 应用界面')
  return <>
- {apps===platform ? <div className="scenes" role="group" aria-label={group}>
+ {isPlatform ? <div className="scenes" role="group" aria-label={group}>
  {apps.map(([id,label,title])=><button key={id} aria-pressed={key===id} onClick={()=>set(id)}>{label}<span>{title.split(' · ')[0]}</span></button>)}
  </div> : <SegmentedControl aria-label={group} size={matchMedia("(max-width: 600px)").matches?"sm":"lg"} value={key} onValueChange={set} items={apps.map(([value,label])=>({value,label}))}/>}
  <h3>{title}</h3><p>{body}</p>
  {prompt && <blockquote><strong>{key==='code-chat'?'@ V-Scheduler':'@ HybRAG'}</strong>{prompt}</blockquote>}
- <button className="shot" aria-label={'放大 '+name+' 界面'} onClick={()=>lightbox.current.showModal()}><img key={key} src={src} alt={key==='track'?'跨摄像机轨迹示意':name+' 应用界面'}/></button>
- <div className="zoom"><button onClick={()=>lightbox.current.showModal()}>全屏预览</button><a href={src} target="_blank" rel="noopener">查看原图 ↗</a></div>
- <dialog ref={lightbox} aria-label={name} onClick={e=>e.currentTarget.close()}><button aria-label="关闭">×</button><img src={src} alt={key==='track'?'跨摄像机轨迹示意':name+' 应用界面'}/></dialog></>
+ <button className="shot" aria-label={(en?'Enlarge ':'放大 ')+alt} onClick={()=>lightbox.current.showModal()}><img key={key} src={src} alt={alt}/></button>
+ <div className="zoom"><button onClick={()=>lightbox.current.showModal()}>{en?'Full screen':'全屏预览'}</button><a href={src} target="_blank" rel="noopener">{en?'Original image ↗':'查看原图 ↗'}</a></div>
+ <dialog ref={lightbox} aria-label={name} onClick={e=>e.currentTarget.close()}><button aria-label={en?'Close':'关闭'}>×</button><img src={src} alt={alt}/></dialog></>
 }
-createRoot(document.querySelector('#gallery')).render(<Gallery apps={desktop} group="桌面客户端"/>)
-createRoot(document.querySelector("#platform")).render(<Gallery apps={platform} group="VAI Apps 平台能力"/>)
+
+const clientsRoot=createRoot(document.querySelector('#gallery'))
+const appsRoot=createRoot(document.querySelector('#platform'))
+function renderGalleries(){
+ const en=document.documentElement.lang==='en'
+ clientsRoot.render(<Gallery items={desktop} en={en}/>)
+ appsRoot.render(<Gallery items={platform} en={en}/>)
+}
+window.addEventListener('vai-language',renderGalleries)
+renderGalleries()
