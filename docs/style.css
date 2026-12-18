@@ -69,3 +69,8 @@ article div{display:grid;grid-template-columns:1fr 1fr;gap:7px}article div a{fon
 section>p,.gallery p{max-width:min(90%,735px);text-wrap:pretty}
 @media(max-width:540px){nav{gap:11px;font-size:12px}nav strong{display:none}nav a:first-child{margin-right:auto}nav img{width:65px}nav .primary{padding:5px 9px}}
 @media(max-width:355px){nav{gap:7px}nav img{width:53px}}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;text-align:left;margin:42px auto 16px;border-block:1px solid #15285020;padding:30px 0}
+.benefits h3{font-size:21px;margin:0}
+.benefits p{font-size:16px;margin-top:8px}
+@media(max-width:760px){.benefits{grid-template-columns:1fr;gap:22px;margin:24px auto 4px}.benefits h3{font-size:18px}.benefits p{font-size:15px}.hero p{font-size:clamp(12px,3.8vw,16px)}}
+@media(min-width:761px) and (max-width:1000px){.hero p{font-size:14px}}
