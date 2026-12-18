@@ -37,7 +37,7 @@ const translations = {
 }
 function Gallery({items,en}){
  const isPlatform=items===platform
- const group=isPlatform?(en?'VAI Apps features':'VAI Apps 平台能力'):(en?'Desktop clients':'桌面客户端')
+ const group=isPlatform?(en?'VAI Apps features':'VAI Apps 平台能力'):(en?'Desktop AI agents':'桌面 AI Agent')
  const apps=en?items.map(([id])=>[id,...translations[id]]):items
  const lightbox=React.useRef(null)
  const [key,set]=useState(apps[0][0])
