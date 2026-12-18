@@ -116,3 +116,6 @@ html[lang=en] #manual .actions{flex-direction:row-reverse}
  html[lang=en] .actions{gap:10px;font-size:14px}
 }
 .example-label{display:block;margin-bottom:8px;font-size:15px;font-weight:600;color:#37465d}
+.guide-link{white-space:nowrap;color:#004f9f;font-weight:600}
+.guide-link:hover,.guide-link:focus-visible{color:#00366e;text-decoration:underline}
+.guide-slot{display:inline-block;margin-right:20px;font-size:14px}

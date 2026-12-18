@@ -1,4 +1,5 @@
 import React,{useState} from 'react'
+import {createPortal} from 'react-dom'
 import {createRoot} from 'react-dom/client'
 import {SegmentedControl} from 'glisse'
 const desktop=[
@@ -35,6 +36,16 @@ const translations = {
  gitea:['Git hosting','Gitea · Collaborate on code in VOS','Manage projects in organizations and repositories, commit code, track issues and review pull requests. Configure Actions to run on self-hosted runners.'],
  garm:['CI runners','GARM · Manage self-hosted runners','Connect Gitea, register an organization or repository and create a runner pool. Monitor runners as commits trigger Actions workflows.']
 }
+const chapters = {
+ ViviCode:['doxcn0Q8q2lNl1rc49Hz9dL2Std','doxcnFW9lHGJ5HVLFWz76jtogfh'],
+ ViviChamber:['doxcnuKf6BpLXCYyVcNlNbTPkhb','doxcnwEtTvkJ1IkEGv3g2Dx5Zkc']
+}
+function GuideLink({name,en}){
+ const lang=Number(en)
+ const manual=document.querySelectorAll('#manual .actions a')[lang].href
+ const label=en?'User guide':'使用说明'
+ return <a className="guide-link" href={manual+'#'+chapters[name][lang]} target="_blank" rel="noopener" aria-label={name+' '+label}>{label} ↗</a>
+}
 function Gallery({items,en}){
  const isPlatform=items===platform
  const group=isPlatform?(en?'VAI Apps features':'VAI Apps 平台能力'):(en?'Desktop AI agents':'桌面 AI Agent')
@@ -48,7 +59,7 @@ function Gallery({items,en}){
  {isPlatform ? <div className="scenes" role="group" aria-label={group}>
  {apps.map(([id,label,title])=><button key={id} aria-pressed={key===id} onClick={()=>set(id)}>{label}<span>{title.split(' · ')[0]}</span></button>)}
  </div> : <SegmentedControl aria-label={group} size={matchMedia("(max-width: 600px)").matches?"sm":"lg"} value={key} onValueChange={set} items={apps.map(([value,label])=>({value,label}))}/>}
- <h3>{title}</h3><p>{body}</p>
+ <h3>{title}</h3><p>{body}{!isPlatform && <> <GuideLink name={name} en={en}/></>}</p>
  {prompt && <blockquote>
    <span className="example-label">{en?'Example':'使用示例'} · {key==='code-chat'
      ? (en?'Check VOS inference services':'检查 VOS 推理服务')
@@ -63,7 +74,10 @@ const clientsRoot=createRoot(document.querySelector('#gallery'))
 const appsRoot=createRoot(document.querySelector('#platform'))
 function renderGalleries(){
  const en=document.documentElement.lang==='en'
- clientsRoot.render(<Gallery items={desktop} en={en}/>)
+ clientsRoot.render(<>
+   <Gallery items={desktop} en={en}/>
+   {Object.keys(chapters).map(name=>createPortal(<GuideLink name={name} en={en}/>,document.querySelector('#'+name+' .guide-slot'),name))}
+ </>)
  appsRoot.render(<Gallery items={platform} en={en}/>)
 }
 window.addEventListener('vai-language',renderGalleries)
