@@ -41,5 +41,22 @@ const snapshot =
         "browser_download_url": "https://github.com/ictrektech/ViviCode/releases/download/v4.2.0-vos.26/zcode_4.2.0-vos.26_pull.tar"
       }
     ]
+  },
+  "ViviPI": {
+    "tag_name": "v0.1.3",
+    "assets": [
+      {
+        "name": "ViviPI-0.1.3-mac-arm64.dmg",
+        "browser_download_url": "https://github.com/ictrektech/ViviPI/releases/download/v0.1.3/ViviPI-0.1.3-mac-arm64.dmg"
+      },
+      {
+        "name": "ViviPI-0.1.3-mac-x64.dmg",
+        "browser_download_url": "https://github.com/ictrektech/ViviPI/releases/download/v0.1.3/ViviPI-0.1.3-mac-x64.dmg"
+      },
+      {
+        "name": "ViviPI-0.1.3-win-x64.exe",
+        "browser_download_url": "https://github.com/ictrektech/ViviPI/releases/download/v0.1.3/ViviPI-0.1.3-win-x64.exe"
+      }
+    ]
   }
 }

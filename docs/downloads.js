@@ -11,9 +11,10 @@ window.addEventListener('vai-language',()=>{
    box.querySelectorAll('a').forEach((link,i)=>{ link.textContent=labelFor(i) })
  })
 })
-async function update(name, release) {
+function update(name, release) {
  const box=document.getElementById(name)
- const links=platforms.map(([,end],i)=>{
+ const available=name==="ViviPI"?platforms.slice(0,3):platforms
+ const links=available.map(([,end],i)=>{
    const asset=release.assets.find(a=>a.name.endsWith(end))
    if(!asset || !asset.browser_download_url.startsWith('https://github.com/ictrektech/'+name+'/releases/download/')) throw Error('Missing asset')
    const a=document.createElement('a')
@@ -24,7 +25,7 @@ async function update(name, release) {
  box.querySelector('small').textContent=release.tag_name
  box.querySelector('div').replaceChildren(...links)
 }
-for(const name of ['ViviCode','ViviChamber']){
+for(const name of Object.keys(snapshot)){
  update(name,snapshot[name])
  fetch('https://api.github.com/repos/ictrektech/'+name+'/releases/latest')
  .then(r=>r.json()).then(data=>update(name,data)).catch(()=>{})

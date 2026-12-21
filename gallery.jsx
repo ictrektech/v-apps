@@ -5,6 +5,7 @@ import {SegmentedControl} from 'glisse'
 const desktop=[
  ['code-chat','ViviCode','ViviCode · 编程、办公与任务自动化','在 ViviCode 里，你可以让 Agent 阅读项目代码、实现功能、排查错误，也可以用插件处理表格、撰写报告和制作演示文稿，或设置定时任务。连接 VOS 后，还能调用主机上的模型和应用，检查设备状态并协助修复故障。','请检查这台 VOS 设备的推理服务，列出正在运行的模型和显存占用。只做诊断，不修改配置。'],
  ['chamber-chat','ViviChamber','ViviChamber · 多项目与多智能体工作区','在 ViviChamber 里，你可以按项目管理对话，选择模型和智能体来编写代码、审查改动、检索资料和整理文档。连接 VOS 后，还能调用主机上的模型和应用，管理设备并排查故障。','请从 VOS 知识库中查找上周的项目会议记录，整理待办事项、负责人和截止日期，并附上原文引用。'],
+ ['pi-hosts','ViviPI','ViviPI · 项目开发与桌面操作','在同一工作区管理项目、切换模型，用插件扩展工作流。打开 MiniSkydive，可以用语音描述屏幕上的任务。连接 VOS 后，输入 / 选择主机或应用技能，调用模型、诊断服务，并逐项确认修复操作。','检查这台主机上的 OCR 服务，列出可用模型和连接异常。先给出修复建议，等我确认后再操作。'],
 ]
 const platform=[
  ['harness','智能体工作台','v-harness · 让智能体接手重复工作','在自己的 VOS 账户下配置模型、插件和定时任务。以自媒体工作台为例，把灵感交给助手整理成稿，再安排发布日程。还可以通过 IM 机器人接收任务，使用 MCP 连接器调用工具。'],
@@ -22,6 +23,7 @@ const platform=[
 ]
 const translations = {
  'code-chat':['ViviCode','ViviCode · Coding, documents and automation','Ask ViviCode to read your codebase, implement features and debug issues. Use plugins to work with spreadsheets, write reports and create presentations, or schedule recurring tasks. Connect to VOS to run models, call apps, check device health and troubleshoot problems.','Check the inference services on this VOS device. List running models and GPU memory usage without changing any settings.'],
+ 'pi-hosts':['ViviPI','ViviPI · Projects and desktop control','Manage projects, switch models and extend workflows with plugins. Open MiniSkydive to give voice instructions about what’s on screen. After connecting to VOS, type / to select a host or app skill, use models, diagnose services and approve repairs individually.','Check the OCR service on this host. List available models and connection issues. Suggest fixes and wait for my approval before making changes.'],
  'chamber-chat':['ViviChamber','ViviChamber · A workspace for projects and agents','Organize conversations by project in ViviChamber. Choose models and agents to write code, review changes, research topics and organize documents. Connect to VOS to run models, call apps, manage devices and troubleshoot issues.','Find last week’s project meeting notes in the VOS knowledge base. List action items, owners and deadlines with references to the original notes.'],
  harness:['AI agents','v-harness · Automate recurring work','Configure models, plugins and scheduled tasks under your VOS account. In the creator workspace, turn ideas into drafts and plan a publishing schedule. Receive tasks through messaging bots and connect tools via MCP.'],
  office:['Office','V-Office · Start with a template','Choose a Word, Excel or PowerPoint template in your browser to create reports, spreadsheets and slides. Preview and edit existing files directly in VOS.'],
@@ -37,6 +39,7 @@ const translations = {
  garm:['CI runners','GARM · Manage self-hosted runners','Connect Gitea, register an organization or repository and create a runner pool. Monitor runners as commits trigger Actions workflows.']
 }
 const chapters = {
+ ViviPI:['doxcnUICtX51P5HghD3zoSlxDJe','doxcnOxgMbZWTv2EIYEuagqoC8g'],
  ViviCode:['doxcn0Q8q2lNl1rc49Hz9dL2Std','doxcnFW9lHGJ5HVLFWz76jtogfh'],
  ViviChamber:['doxcnuKf6BpLXCYyVcNlNbTPkhb','doxcnwEtTvkJ1IkEGv3g2Dx5Zkc']
 }
@@ -53,20 +56,24 @@ function Gallery({items,en}){
  const apps=en?items.map(([id])=>[id,...translations[id]]):items
  const lightbox=React.useRef(null)
  const [key,set]=useState(apps[0][0])
- const src=key==='track'?(en?'track-en.svg':'track.svg'):(en&&key!=='gitea'?'en/':'')+key+'.webp'
+ const [mini,setMini]=useState(false)
+ const pi=key==='pi-hosts'
+ const imageKey=pi&&mini?'pi-mini':key
+ const src=key==='track'?(en?'track-en.svg':'track.svg'):(en&&key!=='gitea'?'en/':'')+imageKey+'.webp'
  const [,name,title,body,prompt]=apps.find(([id])=>id===key)
- const alt=key==='track'?(en?'Cross-camera tracking diagram':'跨摄像机轨迹示意'):(en?name+' interface':name+' 应用界面')
+ const alt=pi?'ViviPI · '+(mini?'MiniSkydive':en?'VOS hosts':'VOS 主机'):key==='track'?(en?'Cross-camera tracking diagram':'跨摄像机轨迹示意'):(en?name+' interface':name+' 应用界面')
  return <>
  {isPlatform ? <div className="scenes" role="group" aria-label={group}>
  {apps.map(([id,label,title])=><button key={id} aria-pressed={key===id} onClick={()=>set(id)}>{label}<span>{title.split(' · ')[0]}</span></button>)}
- </div> : <SegmentedControl aria-label={group} size={matchMedia("(max-width: 600px)").matches?"sm":"lg"} value={key} onValueChange={set} items={apps.map(([value,label])=>({value,label}))}/>}
+ </div> : <SegmentedControl style={{"--lg-tab-width":"clamp(84px, 30vw, 130px)"}} aria-label={group} size={matchMedia("(max-width: 600px)").matches?"sm":"lg"} value={key} onValueChange={set} items={apps.map(([value,label])=>({value,label}))}/>}
  <h3>{title}</h3><p>{body}{!isPlatform && <> <GuideLink name={name} en={en}/></>}</p>
  {prompt && <blockquote>
-   <span className="example-label">{en?'Example':'使用示例'} · {key==='code-chat'
+   <span className="example-label">{en?'Example':'使用示例'} · {pi ? (en?'Diagnose an OCR service':'诊断 OCR 服务') : key==='code-chat'
      ? (en?'Check VOS inference services':'检查 VOS 推理服务')
      : (en?'Find action items in meeting notes':'从会议记录整理待办')}</span>
-   <strong>{key==='code-chat'?'@ V-Scheduler':'@ HybRAG'}</strong>{prompt}</blockquote>}
- <button className="shot" aria-label={(en?'Enlarge ':'放大 ')+alt} onClick={()=>lightbox.current.showModal()}><img key={key} src={src} alt={alt}/></button>
+   <strong>{pi?'/ V-Scheduler':key==='code-chat'?'@ V-Scheduler':'@ HybRAG'}</strong>{prompt}</blockquote>}
+ {pi && <div className="pi-views">{[en?'VOS hosts':'VOS 主机','MiniSkydive'].map((label,i)=><button key={i} aria-pressed={mini===Boolean(i)} onClick={()=>setMini(Boolean(i))}>{label}</button>)}</div>}
+ <button className={pi?'shot pi-shot':'shot'} aria-label={(en?'Enlarge ':'放大 ')+alt} onClick={()=>lightbox.current.showModal()}><img key={imageKey} src={src} alt={alt}/></button>
  <div className="zoom"><button onClick={()=>lightbox.current.showModal()}>{en?'Full screen':'全屏预览'}</button><a href={src} target="_blank" rel="noopener">{en?'Original image ↗':'查看原图 ↗'}</a></div>
  <dialog ref={lightbox} aria-label={name} onClick={e=>e.currentTarget.close()}><button aria-label={en?'Close':'关闭'}>×</button><img src={src} alt={alt}/></dialog></>
 }
