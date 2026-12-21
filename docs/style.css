@@ -121,8 +121,4 @@ html[lang=en] #manual .actions{flex-direction:row-reverse}
 .guide-slot{display:inline-block;margin-right:20px;font-size:14px}
 .guide-actions{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center;margin-top:12px}
 .guide-slot .guide-actions{justify-content:flex-start;margin-top:0}
-.pi-views{display:flex;justify-content:center;gap:18px;margin:0 auto 12px}
-.pi-views button{font:inherit;font-size:15px;background:none;border:0;padding:10px 2px;color:#004f9f;cursor:pointer}
-.pi-views button[aria-pressed=true]{color:#17181c;font-weight:600;border-bottom:2px solid #004f9f}
-.pi-shot{max-width:800px;box-shadow:none;background:transparent}
 @media(max-width:600px){#ViviPI div a:last-child{grid-column:1/-1}}
