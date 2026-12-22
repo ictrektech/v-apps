@@ -9,8 +9,11 @@
    const release=response.ok?await response.json():{tag_name:'',assets:[]}
    if(!Array.isArray(release.assets)||typeof release.tag_name!=='string') return
    const prefix='https://github.com/'+repo+'/releases/download/'+release.tag_name+'/'
+   const version=release.tag_name.replace(/^v/,'')
+   const vosId={ViviCode:'zcode',ViviChamber:'openchamber'}[app.id] || app.id
    app.querySelectorAll('div a').forEach((link,i)=>{
-     const asset=release.assets.find(a=>a.name.endsWith(endings[i]) &&
+     const filename=(i===3?vosId+'_':app.id+'-')+version+endings[i]
+     const asset=release.assets.find(a=>a.name===filename &&
        a.browser_download_url.startsWith(prefix) && (!a.state || a.state==='uploaded'))
      if(asset){
        link.href=asset.browser_download_url
