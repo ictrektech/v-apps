@@ -70,7 +70,7 @@ function Gallery({items,en}){
  const [key,set]=useState(apps[0][0])
  const pi=key==='pi-workspace'
  const folder=locale==='zh-CN'||key==='gitea'?'':t.screens?.includes(key)?locale+'/':'en/'
- const src=key==='track'?(locale==='zh-CN'?'track.svg':'track-'+locale+'.svg'):folder+key+'.webp'+(key==='inference'?'?v=18':'')
+ const src=key==='track'?(locale==='zh-CN'?'track.svg':'track-'+locale+'.svg'):folder+key+'.webp'+(items===desktop?'?v=20':key==='inference'?'?v=18':'')
  const [,name,title,body,prompt]=apps.find(([id])=>id===key)
  const alt=isShared?'ViviPI · '+name:title
  return <>

@@ -186,6 +186,8 @@ window.vaiLocales = {
       ]
     },
     "screens": [
+      "chamber-chat",
+      "pi-workspace",
       "inference",
       "office",
       "scheduler"
@@ -340,6 +342,8 @@ window.vaiLocales = {
       ]
     },
     "screens": [
+      "code-chat",
+      "chamber-chat",
       "harness",
       "hybrag",
       "inference",
@@ -496,6 +500,9 @@ window.vaiLocales = {
       ]
     },
     "screens": [
+      "code-chat",
+      "chamber-chat",
+      "pi-workspace",
       "hybrag",
       "inference",
       "office",
@@ -651,6 +658,7 @@ window.vaiLocales = {
       ]
     },
     "screens": [
+      "code-chat",
       "harness",
       "hybrag",
       "inference",
@@ -807,6 +815,8 @@ window.vaiLocales = {
       ]
     },
     "screens": [
+      "chamber-chat",
+      "pi-workspace",
       "hybrag",
       "inference",
       "meeting",
