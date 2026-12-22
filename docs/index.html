@@ -4,8 +4,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-key="title" data-en="VAI Apps and Downloads · VIVIBIT">VAI 应用与下载中心 · VIVIBIT</title>
 <meta data-key="meta" data-en="Explore VIVIBIT hardware and VOS apps, read the VAI guides and download ViviCode, ViviChamber and ViviPI." name="description" content="探索 VIVIBIT 本地 AI 算力与 VOS 应用，浏览 VAI 中英文手册，下载 ViviCode、ViviChamber 和 ViviPI。">
-<link rel="stylesheet" href="style.css?v=18">
-<header><nav><a href="https://www.vivibit.com/"><img width="100" src="1.webp" alt="VIVIBIT"></a><strong>VAI</strong><a href="#apps" data-key="agents" data-en="Agents">AI Agent</a><a href="#vos">VAI Apps</a><a href="#compute" data-key="hardware" data-en="Hardware">算力</a><a href="#manual" data-key="guides" data-en="Guides">手册</a><a class="primary" href="#download" data-key="download" data-en="Download">下载</a><select id="language" aria-label="语言"></select></nav></header>
+<link rel="stylesheet" href="style.css?v=19">
+<header><nav><a href="https://www.vivibit.com/"><img width="100" src="1.webp" alt="VIVIBIT"></a><strong>VAI</strong><a href="#apps" data-key="agents" data-en="Agents">AI Agent</a><a href="#vos">VAI Apps</a><a href="#compute" data-key="hardware" data-en="Hardware">算力</a><a href="#manual" data-key="guides" data-en="Guides">手册</a><a class="primary" href="#download" data-key="download" data-en="Download">下载</a><div class="language-picker">
+  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
+  <span id="language-code" aria-hidden="true">简</span>
+  <svg aria-hidden="true" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 4 4 4-4"/></svg>
+  <select id="language" aria-label="语言"></select>
+</div></nav></header>
 <main>
 <section class="hero"><div class="wrap">
 <h1>VAI<br><span data-key="hero" data-en="Local AI workspace">本地 AI 工作台</span></h1>
@@ -47,5 +52,5 @@ if (location.hash) {
   }, {once:true})
 }
 </script>
-<script src="releases.js?v=15"></script><script src="locales.js?v=18"></script><script src="language.js?v=18"></script><script src="downloads.js?v=18"></script><script src="gallery.js?v=18"></script>
+<script src="releases.js?v=15"></script><script src="locales.js?v=18"></script><script src="language.js?v=19"></script><script src="downloads.js?v=18"></script><script src="gallery.js?v=18"></script>
 </html>

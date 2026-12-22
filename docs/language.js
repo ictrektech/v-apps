@@ -21,9 +21,11 @@
     const lang = picker.value === 'auto' ? browserLanguage() : picker.value
     const strings = window.vaiLocales[lang]
     document.documentElement.lang = lang
+    document.getElementById('language-code').textContent =
+      ({'zh-CN':'简','zh-TW':'繁'})[lang] || lang.toUpperCase()
     picker.options[0].text = strings.auto
     picker.title = strings.language + ' · ' + names[lang]
-    picker.setAttribute('aria-label',strings.language)
+    picker.setAttribute('aria-label',picker.title)
     for (const [node, original] of texts) {
       const text = lang === 'zh-CN' ? original : strings[node.dataset.key] ?? node.dataset.en
       if (node instanceof HTMLMetaElement) node.content = text

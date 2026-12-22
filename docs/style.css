@@ -53,8 +53,10 @@ article>a{font-size:14px}
 #manual{background:#f5f6f8}
 #manual .actions{justify-content:center;margin-top:30px}
 @keyframes appear{from{opacity:.6;}}
-@media(max-width:760px){
+@media(max-width:1050px){
 nav{gap:14px;font-size:13px;width:94%}nav strong{padding-left:9px;margin-left:-6px;font-size:16px}nav img{width:74px}nav .primary{padding:4px 11px}
+}
+@media(max-width:760px){
 section{padding:58px 0}.hero{text-align:center}.hero .wrap{padding:48px 0 calc(72vw + 52px)}.hero:before{width:100%;left:0;top:auto;height:78vw;mask-image:linear-gradient(transparent,#000 15%,#000 84%,transparent)}.caption{right:0;left:0;bottom:12px}
 .actions{justify-content:center;gap:18px}p{font-size:15px}.hero p{margin:18px 0 24px}
 .pair{grid-template-columns:1fr}.pair h3{margin-top:10px}
@@ -88,9 +90,11 @@ section>p,.gallery p{max-width:min(90%,735px);text-wrap:pretty}
 .gallery blockquote strong{display:inline-block;color:#004fa8;margin-right:12px}
 @media(max-width:900px){.scenes{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.scenes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.scenes button{font-size:14px;padding:10px 2px}.gallery blockquote{font-size:15px;padding:14px}}
-#language{border:1px solid #ffffff70;border-radius:99px;background:transparent;color:white;min-width:48px;padding:6px 10px;font:600 14px/1.4 -apple-system,sans-serif;white-space:nowrap}
-#language:hover{background:#ffffff24}
-#language:focus-visible{outline:2px solid #8dc5ff;outline-offset:3px}
+.language-picker{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:4px 12px;border-radius:99px;background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff38;font-weight:500;transition:background .2s}
+.language-picker:hover{background:#ffffff24}
+.language-picker:has(:focus-visible){outline:2px solid #8dc5ff;outline-offset:3px}
+.language-picker svg:last-of-type{opacity:.75}
+#language{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;color-scheme:dark}
 .hero p{max-width:44%;margin-left:0}
 html h1 span{font-size:clamp(34px,4vw,56px)}
 html:not(:lang(zh)) #manual .actions{flex-direction:row-reverse}
@@ -104,7 +108,7 @@ html:not(:lang(zh)) #manual .actions{flex-direction:row-reverse}
  nav{display:grid;grid-template-columns:repeat(4,1fr);height:90px;gap:0 12px;padding:4px 0}
  nav strong{display:block;justify-self:start;margin-left:0;font-size:15px}
  nav .primary{grid-area:1/3;justify-self:end}
- #language{grid-area:1/4;justify-self:end}
+ .language-picker{grid-area:1/4;justify-self:end;padding:5px 8px;gap:4px;font-size:12px}
  nav a[href="#apps"],nav a[href="#vos"],nav a[href="#compute"],nav a[href="#manual"]{grid-row:2;text-align:center;font-size:13px}
  nav a[href="#apps"]{text-align:left}
  nav a[href="#manual"]{text-align:right}
@@ -133,12 +137,10 @@ html:not(:lang(zh)) #manual .actions{flex-direction:row-reverse}
  #shared>div:first-child *{font-size:12px}
 }
 
-#language{cursor:pointer;max-width:134px;padding-inline:10px;color-scheme:dark}
 #language option{background:#17171a;color:white}
 .scenes button,.gallery h3,.benefits h3{overflow-wrap:anywhere}
 html:lang(ko){word-break:keep-all}
 @media(max-width:760px){
- #language{width:100px;max-width:29vw;font-size:12px;padding-inline:5px}
  nav{width:95%;column-gap:6px}
  nav .primary{padding-inline:10px}
  .scenes span{font-size:11px}
