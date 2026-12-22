@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 480" font-family="sans-serif" fill="#132e4a">
+<rect width="1040" height="480" fill="#f7faff"/>
+<text x="50" y="60" font-size="28" font-weight="bold">카메라 간 동선 추적 예시</text>
+<g fill="white" stroke="#ccdced" stroke-width="2"><rect x="50" y="100" width="940" height="275" rx="16"/></g>
+<path d="M50 196H260V100M450 375V305H665V375M807 100V191H990" stroke="#c8d6e8" stroke-width="10" fill="none"/>
+<path d="M130 310L310 202V352Z M519 149L392 278H672Z M915 306L696 190V345Z" fill="#dceeff"/>
+<path d="M130 310Q340 296 470 221T714 246L915 306" fill="none" stroke="#126bdb" stroke-width="6" stroke-dasharray="10 7"/>
+<g fill="#126bdb" stroke="white" stroke-width="4"><circle cx="130" cy="310" r="13"/><circle cx="519" cy="198" r="13"/><circle cx="915" cy="306" r="13"/></g>
+<g font-size="23" text-anchor="middle"><text x="130" y="274">입구 A</text><text x="519" y="157">복도 B</text><text x="915" y="270">출구 C</text></g>
+<text x="520" y="439" text-anchor="middle" font-size="25">VMS 카메라 연결 → 동선 연결 → 영상 확인</text>
+</svg>

@@ -91,15 +91,15 @@ section>p,.gallery p{max-width:min(90%,735px);text-wrap:pretty}
 #language{border:1px solid #ffffff70;border-radius:99px;background:transparent;color:white;min-width:48px;padding:6px 10px;font:600 14px/1.4 -apple-system,sans-serif;white-space:nowrap}
 #language:hover{background:#ffffff24}
 #language:focus-visible{outline:2px solid #8dc5ff;outline-offset:3px}
-:lang(en).hero p{max-width:44%;margin-left:0}
-html[lang=en] h1 span{font-size:clamp(34px,4vw,56px)}
-html[lang=en] #manual .actions{flex-direction:row-reverse}
+.hero p{max-width:44%;margin-left:0}
+html h1 span{font-size:clamp(34px,4vw,56px)}
+html:not(:lang(zh)) #manual .actions{flex-direction:row-reverse}
 @media(max-width:760px){
- :lang(en).hero p{max-width:470px;margin-inline:auto;font-size:16px}
+ .hero p{max-width:470px;margin-inline:auto;font-size:16px}
  nav{gap:10px;white-space:nowrap}
  .actions{flex-wrap:wrap}
 }
-@media(max-width:660px){
+@media(max-width:760px){
  html{scroll-padding-top:92px}
  nav{display:grid;grid-template-columns:repeat(4,1fr);height:90px;gap:0 12px;padding:4px 0}
  nav strong{display:block;justify-self:start;margin-left:0;font-size:15px}
@@ -111,9 +111,9 @@ html[lang=en] #manual .actions{flex-direction:row-reverse}
  nav img{width:72px}
 }
 @media(max-width:400px){
- html[lang=en] h1 span{font-size:8.5vw}
- html[lang=en] article div a{font-size:12px}
- html[lang=en] .actions{gap:10px;font-size:14px}
+ html h1 span{font-size:8.5vw}
+ html:not(:lang(zh)) article div a{font-size:12px}
+ html:not(:lang(zh)) .actions{gap:10px;font-size:14px}
 }
 .example-label{display:block;margin-bottom:8px;font-size:15px;font-weight:600;color:#37465d}
 .guide-link{white-space:nowrap;color:#004f9f;font-weight:600}
@@ -122,3 +122,30 @@ html[lang=en] #manual .actions{flex-direction:row-reverse}
 .guide-actions{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center;margin-top:12px}
 .guide-slot .guide-actions{justify-content:flex-start;margin-top:0}
 @media(max-width:600px){#ViviPI div a:last-child{grid-column:1/-1}}
+
+#shared .shot{max-width:1050px}
+#shared .shot:has(img[src*="control"]),#shared .shot:has(img[src*="hosts"]){max-width:880px}
+#shared .zoom{flex-wrap:wrap;row-gap:8px}
+#shared .zoom span{color:#485469}
+.choose{margin:clamp(58px,7vw,105px) auto 0}
+@media(max-width:600px){
+ #shared .zoom span{width:100%}
+ #shared>div:first-child *{font-size:12px}
+}
+
+#language{cursor:pointer;max-width:134px;padding-inline:10px;color-scheme:dark}
+#language option{background:#17171a;color:white}
+.scenes button,.gallery h3,.benefits h3{overflow-wrap:anywhere}
+html:lang(ko){word-break:keep-all}
+@media(max-width:760px){
+ #language{width:100px;max-width:29vw;font-size:12px;padding-inline:5px}
+ nav{width:95%;column-gap:6px}
+ nav .primary{padding-inline:10px}
+ .scenes span{font-size:11px}
+}
+@media(max-width:410px){
+ nav strong{display:none}
+ nav img{width:60px}
+ nav a[href]{font-size:12px}
+ #shared>div:first-child *{font-size:11px}
+}

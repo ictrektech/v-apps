@@ -2,6 +2,12 @@ import React,{useState} from 'react'
 import {createPortal} from 'react-dom'
 import {createRoot} from 'react-dom/client'
 import {SegmentedControl} from 'glisse'
+const shared=[
+ ['agent-mail','邮箱','在邮箱里读信，回到对话起草回复','打开收件箱，搜索往来邮件，边看列表边读正文。授权后，可以让 Agent 提炼邮件要点、起草回复，核对收件人和内容后再发送。'],
+ ['agent-control','桌面控制','用语音或文字告诉 Agent 怎么操作','在 MiniSkydive 和 Freefall 之间切换，分别选择视觉模型和语音识别服务。启动控制后，屏幕内容会发送给所选模型。按 Esc 可中断任务。'],
+ ['agent-hosts','多主机管理','在多台 VOS 主机间查找应用和模型','添加多台 VOS 主机，一眼查看连接状态。搜索应用或模型，展开对应主机查看列表，再让 Agent 诊断服务异常，确认后执行修复。'],
+]
+
 const desktop=[
  ['code-chat','ViviCode','ViviCode · 编程、办公与任务自动化','在 ViviCode 里，你可以让 Agent 阅读项目代码、实现功能、排查错误，也可以用插件处理表格、撰写报告和制作演示文稿，或设置定时任务。连接 VOS 后，还能调用主机上的模型和应用，检查设备状态并协助修复故障。','请检查这台 VOS 设备的推理服务，列出正在运行的模型和显存占用。只做诊断，不修改配置。'],
  ['chamber-chat','ViviChamber','ViviChamber · 多项目与多智能体工作区','在 ViviChamber 里，你可以按项目管理对话，选择模型和智能体来编写代码、审查改动、检索资料和整理文档。连接 VOS 后，还能调用主机上的模型和应用，管理设备并排查故障。','请从 VOS 知识库中查找上周的项目会议记录，整理待办事项、负责人和截止日期，并附上原文引用。'],
@@ -22,6 +28,9 @@ const platform=[
  ['garm','自动构建','GARM · 管理自托管运行器','连接 Gitea，将组织或仓库注册到 GARM，创建运行器池。提交代码触发 Actions 后，在运行器列表查看实例状态。']
 ]
 const translations = {
+ 'agent-mail':['Mail','Read a message and draft a reply','Search your inbox and read a message alongside the conversation list. With your permission, the agent can summarize key points and draft a reply. Review the recipients and text before sending.'],
+ 'agent-control':['Desktop control','Guide your desktop by voice or text','Choose MiniSkydive or Freefall and set a vision model and speech recognition service for each. When control starts, the selected model receives screen images. Press Esc to interrupt a task.'],
+ 'agent-hosts':['VOS hosts','Find apps and models across VOS hosts','Check which hosts are connected, search for an app or model, and expand a host to see what’s available. Ask the agent to diagnose a service issue and review the proposed fix before approving it.'],
  'code-chat':['ViviCode','ViviCode · Coding, documents and automation','Ask ViviCode to read your codebase, implement features and debug issues. Use plugins to work with spreadsheets, write reports and create presentations, or schedule recurring tasks. Connect to VOS to run models, call apps, check device health and troubleshoot problems.','Check the inference services on this VOS device. List running models and GPU memory usage without changing any settings.'],
  'pi-workspace':['ViviPI','ViviPI · Projects and desktop control','Manage projects, switch models and extend workflows with plugins. Open MiniSkydive to give voice instructions about what’s on screen. After connecting to VOS, type / to select a host or app skill, use models, diagnose services and approve repairs individually.','Check the OCR service on my VOS host. List the deployed models, execution nodes and any connection issues. Suggest fixes and wait for my approval before making changes.'],
  'chamber-chat':['ViviChamber','ViviChamber · A workspace for projects and agents','Organize conversations by project in ViviChamber. Choose models and agents to write code, review changes, research topics and organize documents. Connect to VOS to run models, call apps, manage devices and troubleshoot issues.','Find last week’s project meeting notes in the VOS knowledge base. List action items, owners and deadlines with references to the original notes.'],
@@ -46,39 +55,43 @@ const chapters = {
 function GuideLink({name,en}){
  const lang=Number(en)
  const manual=document.querySelectorAll('#manual .actions a')[lang].href
- const label=en?'User guide':'使用说明'
+ const label=window.vaiLocales[document.documentElement.lang].instructions
  const mail=document.querySelector('#manual a[href^="mailto:"]')
  return <span className="guide-actions"><a className="guide-link" href={manual+'#'+chapters[name][lang]} target="_blank" rel="noopener" aria-label={name+' '+label}>{label} ↗</a><a className="guide-link" href={mail.href}>{mail.textContent}</a></span>
 }
 function Gallery({items,en}){
  const isPlatform=items===platform
- const group=isPlatform?(en?'VAI Apps features':'VAI Apps 平台能力'):(en?'Desktop AI agents':'桌面 AI Agent')
- const apps=en?items.map(([id])=>[id,...translations[id]]):items
+ const isShared=items===shared
+ const locale=document.documentElement.lang
+ const t=window.vaiLocales[locale]
+ const group=isShared?t.shared:isPlatform?t.platform:document.querySelector('#apps h2').textContent
+ const apps=t.items?items.map(([id])=>[id,...t.items[id]]):en?items.map(([id])=>[id,...translations[id]]):items
  const lightbox=React.useRef(null)
  const [key,set]=useState(apps[0][0])
  const pi=key==='pi-workspace'
- const src=key==='track'?(en?'track-en.svg':'track.svg'):(en&&key!=='gitea'?'en/':'')+key+'.webp'
+ const folder=locale==='zh-CN'||key==='gitea'?'':t.screens?.includes(key)?locale+'/':'en/'
+ const src=key==='track'?(locale==='zh-CN'?'track.svg':'track-'+locale+'.svg'):folder+key+'.webp'+(key==='inference'?'?v=18':'')
  const [,name,title,body,prompt]=apps.find(([id])=>id===key)
- const alt=pi?(en?'ViviPI workspace with an OCR diagnostic request and Python source code':'ViviPI 项目工作区、OCR 排查请求与 Python 源码'):key==='track'?(en?'Cross-camera tracking diagram':'跨摄像机轨迹示意'):(en?name+' interface':name+' 应用界面')
+ const alt=isShared?'ViviPI · '+name:title
  return <>
  {isPlatform ? <div className="scenes" role="group" aria-label={group}>
  {apps.map(([id,label,title])=><button key={id} aria-pressed={key===id} onClick={()=>set(id)}>{label}<span>{title.split(' · ')[0]}</span></button>)}
  </div> : <SegmentedControl style={{"--lg-tab-width":"clamp(84px, 30vw, 130px)"}} aria-label={group} size={matchMedia("(max-width: 600px)").matches?"sm":"lg"} value={key} onValueChange={set} items={apps.map(([value,label])=>({value,label}))}/>}
- <h3>{title}</h3><p>{body}{!isPlatform && <> <GuideLink name={name} en={en}/></>}</p>
+ <h3>{title}</h3><p>{body}{items===desktop && <> <GuideLink name={name} en={en}/></>}</p>
  {prompt && <blockquote>
-   <span className="example-label">{en?'Example':'使用示例'} · {pi ? (en?'Diagnose an OCR service':'诊断 OCR 服务') : key==='code-chat'
-     ? (en?'Check VOS inference services':'检查 VOS 推理服务')
-     : (en?'Find action items in meeting notes':'从会议记录整理待办')}</span>
+   <span className="example-label">{t.example} · {pi ? t.ocr : key==='code-chat' ? t.check : t.notes}</span>
    <strong>{pi?'/ V-Scheduler':key==='code-chat'?'@ V-Scheduler':'@ HybRAG'}</strong>{prompt}</blockquote>}
- <button className="shot" aria-label={(en?'Enlarge ':'放大 ')+alt} onClick={()=>lightbox.current.showModal()}><img key={key} src={src} alt={alt}/></button>
- <div className="zoom"><button onClick={()=>lightbox.current.showModal()}>{en?'Full screen':'全屏预览'}</button><a href={src} target="_blank" rel="noopener">{en?'Original image ↗':'查看原图 ↗'}</a></div>
- <dialog ref={lightbox} aria-label={name} onClick={e=>e.currentTarget.close()}><button aria-label={en?'Close':'关闭'}>×</button><img src={src} alt={alt}/></dialog></>
+ <button className="shot" aria-label={t.enlarge+' '+alt} onClick={()=>lightbox.current.showModal()}><img key={key} src={src} alt={alt}/></button>
+ <div className="zoom">{isShared && <span>ViviPI · {t.sample}</span>}<button onClick={()=>lightbox.current.showModal()}>{t.fullscreen}</button><a href={src} target="_blank" rel="noopener">{t.original}</a></div>
+ <dialog ref={lightbox} aria-label={name} onClick={e=>e.currentTarget.close()}><button aria-label={t.close}>×</button><img src={src} alt={alt}/></dialog></>
 }
 
+const sharedRoot=createRoot(document.querySelector('#shared'))
 const clientsRoot=createRoot(document.querySelector('#gallery'))
 const appsRoot=createRoot(document.querySelector('#platform'))
 function renderGalleries(){
- const en=document.documentElement.lang==='en'
+ const en=!document.documentElement.lang.startsWith('zh')
+ sharedRoot.render(<Gallery items={shared} en={en}/>)
  clientsRoot.render(<>
    <Gallery items={desktop} en={en}/>
    {Object.keys(chapters).map(name=>createPortal(<GuideLink name={name} en={en}/>,document.querySelector('#'+name+' .guide-slot'),name))}

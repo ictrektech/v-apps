@@ -8,6 +8,8 @@ https://vai.vivibit.com/ 由 main 分支的 docs 目录发布。
 
 ## 网站语言
 
-首次访问读取浏览器首选语言。中文（zh、zh-CN、zh-TW 等）显示简体中文，其他语言显示英文。导航栏的 EN / 中文 按钮切换语言，偏好保存在当前站点的 localStorage（vai.language）。清除该项可恢复自动选择。静态文案位于 docs/index.html 的正文和 data-en 属性中，交互内容由 gallery.jsx 和 docs/downloads.js 提供。
+网站跟随浏览器首选语言，支持简体中文、繁體中文、English、日本語、한국어、Русский 和 Français。其他语言使用英文。导航菜单可手动切换或恢复自动选择，偏好存于 localStorage 的 vai.language。两种中文链接到中文手册，其余语言链接到英文手册。
+
+静态内容在 docs/index.html 中通过 data-key 对应 docs/locales.js，简体中文和英文保留正文与 data-en。交互内容见 gallery.jsx、docs/locales.js 和 docs/downloads.js。截图保留完整界面和原始比例，使用示例数据，排除报错、隐私信息和加载画面。简体图在 docs/，其他语言在对应子目录。新增译本截图后在 locales.js 对应语言的 screens 中登记文件名（不含扩展名），缺少的界面回退至英文。Gitea 共用英文截图，轨迹示意图按语言分别提供。
 
 ViviPI 仅提供桌面安装包。下载区按 GitHub 最新正式发布的文件名匹配 Mac arm64、Mac x64 和 Windows x64，查询失败或文件不全时保留 `docs/releases.js` 中的下载链接。ViviPI 的中英文完整项目工作区截图分别放在 `docs/` 和对应的英文目录 `docs/en/`。

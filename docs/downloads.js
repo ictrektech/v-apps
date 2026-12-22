@@ -2,9 +2,9 @@ const platforms = [
  ['macOS · Apple 芯片','-mac-arm64.dmg'],['macOS · Intel','-mac-x64.dmg'],
  ['Windows · x64','-win-x64.exe'],['VOS 应用包','_pull.tar']
 ]
-const labelsEn=['macOS · Apple silicon','macOS · Intel','Windows · x64','VOS package']
 function labelFor(i) {
- return (document.documentElement.lang==='en'?labelsEn[i]:platforms[i][0])+' ↓'
+ const t=window.vaiLocales[document.documentElement.lang]
+ return ['macOS · '+t.apple,'macOS · Intel','Windows · x64',t.package][i]+' ↓'
 }
 window.addEventListener('vai-language',()=>{
  document.querySelectorAll('#download article div').forEach(box=>{
