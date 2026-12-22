@@ -122,9 +122,7 @@ html:not(:lang(zh)) #manual .actions{flex-direction:row-reverse}
 .example-label{display:block;margin-bottom:8px;font-size:15px;font-weight:600;color:#37465d}
 .guide-link{white-space:nowrap;color:#004f9f;font-weight:600}
 .guide-link:hover,.guide-link:focus-visible{color:#00366e;text-decoration:underline}
-.guide-slot{display:inline-block;margin-right:20px;font-size:14px}
 .guide-actions{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center;margin-top:12px}
-.guide-slot .guide-actions{justify-content:flex-start;margin-top:0}
 @media(max-width:600px){#ViviPI div a:last-child{grid-column:1/-1}}
 
 #shared .shot{max-width:1050px}

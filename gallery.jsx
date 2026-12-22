@@ -1,5 +1,4 @@
 import React,{useState} from 'react'
-import {createPortal} from 'react-dom'
 import {createRoot} from 'react-dom/client'
 import {SegmentedControl} from 'glisse'
 const shared=[
@@ -94,10 +93,7 @@ const appsRoot=createRoot(document.querySelector('#platform'))
 function renderGalleries(){
  const en=!document.documentElement.lang.startsWith('zh')
  sharedRoot.render(<Gallery items={shared} en={en}/>)
- clientsRoot.render(<>
-   <Gallery items={desktop} en={en}/>
-   {Object.keys(chapters).map(name=>createPortal(<GuideLink name={name} en={en}/>,document.querySelector('#'+name+' .guide-slot'),name))}
- </>)
+ clientsRoot.render(<Gallery items={desktop} en={en}/>)
  appsRoot.render(<Gallery items={platform} en={en}/>)
 }
 window.addEventListener('vai-language',renderGalleries)
