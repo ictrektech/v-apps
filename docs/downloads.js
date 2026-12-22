@@ -1,19 +1,6 @@
 ;(() => {
  const endings=['-mac-arm64.dmg','-mac-x64.dmg','-win-x64.exe','_pull.tar']
  const apps=document.querySelectorAll('#download article')
- function labels(app){
-   const t=window.vaiLocales[document.documentElement.lang]
-   const names=['macOS · '+t.apple,'macOS · Intel','Windows · x64',t.package]
-   app.querySelectorAll('div a').forEach((link,i)=>{
-     link.textContent=names[i]
-     if(link.hasAttribute('href')) link.append(' ↓')
-     else {
-       const note=document.createElement('small')
-       note.textContent=t.missing
-       link.append(note)
-     }
-   })
- }
  async function refresh(app){
    const repo='ictrektech/'+app.id
    const response=await fetch('https://api.github.com/repos/'+repo+'/releases/latest',{cache:'no-store'})
@@ -34,11 +21,6 @@
      }
    })
    app.querySelector('h3 small').textContent=release.tag_name
-   labels(app)
  }
- window.addEventListener('vai-language',()=>apps.forEach(labels))
- apps.forEach(app=>{
-   labels(app)
-   refresh(app).catch(()=>{})
- })
+ apps.forEach(app=>refresh(app).catch(()=>{}))
 })()
