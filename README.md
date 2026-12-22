@@ -2,7 +2,7 @@
 
 https://vai.vivibit.com/ 由 main 分支的 docs 目录发布。
 
-产品图和标志取自 https://www.vivibit.com/ 首页 E1001、E1005 Pro 对应区块。桌面应用使用本机全窗口截图，使用公开示例项目或在公开前遮盖私人会话标题。保留截图原始比例。下载区先读取 releases.js 快照，再向 GitHub Releases 查询最新正式版。更新快照时只保留公开版本号、文件名和下载地址。
+产品图和标志取自 https://www.vivibit.com/ 首页 E1001、E1005 Pro 对应区块。桌面应用使用本机全窗口截图，使用公开示例项目或在公开前遮盖私人会话标题。保留截图原始比例。下载区直接在 HTML 中保留各平台的下载按钮和最近核实的直链，再向 GitHub Releases 查询最新正式版。更新快照时只保留公开版本号、文件名和下载地址。
 
 修改 gallery.jsx 后，将文件复制到独立构建目录，安装 react@19.3.1、react-dom@19.3.1、glisse@1.0.2 和 esbuild@0.28.2，运行 `npx esbuild gallery.jsx --bundle --minify --legal-comments=linked --outfile=gallery.js`，将 gallery.js 和 gallery.js.LEGAL.txt 同步到 docs。
 
@@ -12,7 +12,7 @@ https://vai.vivibit.com/ 由 main 分支的 docs 目录发布。
 
 静态内容在 docs/index.html 中通过 data-key 对应 docs/locales.js，简体中文和英文保留正文与 data-en。交互内容见 gallery.jsx、docs/locales.js 和 docs/downloads.js。截图保留完整界面和原始比例，使用示例数据，排除报错、隐私信息和加载画面。简体图在 docs/，其他语言在对应子目录。新增译本截图后在 locales.js 对应语言的 screens 中登记文件名（不含扩展名），缺少的界面回退至英文。Gitea 共用英文截图，轨迹示意图按语言分别提供。
 
-ViviPI 仅提供桌面安装包。下载区按 GitHub 最新正式发布的文件名匹配 Mac arm64、Mac x64 和 Windows x64，查询失败时保留 `docs/releases.js` 中的下载链接。ViviPI 的中英文完整项目工作区截图分别放在 `docs/` 和对应的英文目录 `docs/en/`。
+ViviPI 仅提供桌面安装包。下载区按 GitHub 最新正式发布的文件名匹配 Mac arm64、Mac x64 和 Windows x64，查询失败时保留 `docs/index.html` 中的下载链接。ViviPI 的中英文完整项目工作区截图分别放在 `docs/` 和对应的英文目录 `docs/en/`。
 
 v-harness 排在 Agent 展示和下载区首位，采用 VOS 网页版截图。按最新正式发布逐项匹配 v-harness-<版本>-mac-arm64.dmg、-mac-x64.dmg、-win-x64.exe 和 v-harness_<版本>_pull.tar。缺失的平台显示暂无下载文件，刷新页面后自动获取新链接。
 
