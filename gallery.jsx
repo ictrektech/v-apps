@@ -10,10 +10,10 @@ const shared=[
 const viviAgents=[
  ['code-chat','ViviCode','ViviCode · 编程、办公与任务自动化','在 ViviCode 里，你可以让 Agent 阅读项目代码、实现功能、排查错误，也可以用插件处理表格、撰写报告和制作演示文稿，或设置定时任务。连接 VOS 后，还能调用主机上的模型和应用，检查设备状态并协助修复故障。','帮我看看这台 VOS 主机的推理服务是否正常。哪些模型在运行？各占了多少显存？先告诉我结果，不要改配置。'],
  ['chamber-chat','ViviChamber','ViviChamber · 多项目与多智能体工作区','在 ViviChamber 里，你可以按项目管理对话，选择模型和智能体来编写代码、审查改动、检索资料和整理文档。连接 VOS 后，还能调用主机上的模型和应用，管理设备并排查故障。','帮我从 VOS 知识库里找出上周的项目会议记录。把会上定下来的事列成清单，写清楚谁负责、什么时候完成，再附上对应的原文。'],
- ['pi-workspace','ViviPI','ViviPI · 项目开发与桌面操作','在同一工作区管理项目、切换模型，用插件扩展工作流。打开 MiniSkydive，可以用语音描述屏幕上的任务。连接 VOS 后，输入 / 选择主机或应用技能，调用模型、诊断服务，并逐项确认修复操作。','看看 VOS 上的 OCR 服务用了哪些模型，分别跑在哪些节点上。要是有连接问题，先告诉我怎么修，等我确认后再动手。'],
+ ['pi-workspace','ViviPi','ViviPi · 项目开发与桌面操作','在同一工作区管理项目、切换模型，用插件扩展工作流。打开 MiniSkydive，可以用语音描述屏幕上的任务。连接 VOS 后，输入 / 选择主机或应用技能，调用模型、诊断服务，并逐项确认修复操作。','看看 VOS 上的 OCR 服务用了哪些模型，分别跑在哪些节点上。要是有连接问题，先告诉我怎么修，等我确认后再动手。'],
 ]
 const platform=[
- ['harness','智能体工作台','v-harness · 让智能体接手重复工作','在自己的 VOS 账户下配置模型、插件和定时任务。以自媒体工作台为例，把灵感交给助手整理成稿，再安排发布日程。还可以通过 IM 机器人接收任务，使用 MCP 连接器调用工具。'],
+ ['harness','智能体工作台','ViviHarness · 让智能体接手重复工作','在自己的 VOS 账户下配置模型、插件和定时任务。以自媒体工作台为例，把灵感交给助手整理成稿，再安排发布日程。还可以通过 IM 机器人接收任务，使用 MCP 连接器调用工具。'],
  ['office','文档办公','V-Office · 用模板制作报告、表格和演示文稿','在浏览器中选择 Word、Excel 或 PowerPoint 模板，编辑报告、数据表和演示文稿。也可以打开已有文件，直接在 VOS 中预览和修改。'],
  ['hybrag','知识问答','HybRAG · 从回答中查阅原文、回听录音','把文档和会议转写稿导入知识库。提问后查看引用段落，点击音频引用即可回听对应的录音。'],
  ['voice','语音处理','V-Voice · 把录音转成文字，让文字读出声','上传音频生成转写稿，或选择音色把文字合成为语音。也可以打开实时对话，用中文或英文直接交流。'],
@@ -31,9 +31,9 @@ const translations = {
  'agent-control':['Desktop control','Control your computer by voice or keyboard','Choose MiniSkydive or Freefall and set a vision model and speech recognition service for each. While the agent controls your computer, it sends screenshots to the model you selected. Press Esc to interrupt a task.'],
  'agent-hosts':['VOS hosts','Find apps and models across VOS hosts','Check which hosts are connected, search for an app or model, and expand a host to see what’s available. Ask the agent to diagnose a service issue and review the proposed fix before approving it.'],
  'code-chat':['ViviCode','ViviCode · Coding, documents and automation','Ask ViviCode to walk you through a codebase, build a feature or track down a bug. Use plugins to work with spreadsheets, write reports and create presentations, or schedule recurring tasks. Connect to VOS to run models, use apps, check device health and troubleshoot problems.','Are the inference services on this VOS host healthy? Show me which models are running and how much GPU memory each one uses. Leave the settings as they are.'],
- 'pi-workspace':['ViviPI','ViviPI · Projects and desktop control','Manage projects, switch models and extend workflows with plugins. Tell MiniSkydive what you want done on screen. Once connected to VOS, type / to choose a host or an app skill. Ask ViviPI to run a model or troubleshoot a service, then review each proposed fix before it runs.','Check the OCR service on my VOS host. Which models are running on which nodes? If you find a connection problem, suggest a fix and wait for my approval before changing anything.'],
+ 'pi-workspace':['ViviPi','ViviPi · Projects and desktop control','Manage projects, switch models and extend workflows with plugins. Tell MiniSkydive what you want done on screen. Once connected to VOS, type / to choose a host or an app skill. Ask ViviPi to run a model or troubleshoot a service, then review each proposed fix before it runs.','Check the OCR service on my VOS host. Which models are running on which nodes? If you find a connection problem, suggest a fix and wait for my approval before changing anything.'],
  'chamber-chat':['ViviChamber','ViviChamber · A workspace for projects and agents','Organize conversations by project in ViviChamber. Choose models and agents to write code, review changes, research topics and organize documents. Connect to VOS to run models, use apps, manage devices and troubleshoot issues.','Find last week’s project meeting notes in the VOS knowledge base. What did we agree to do, who’s responsible and when is each item due? Link each task to the original notes.'],
- harness:['AI agents','v-harness · Automate recurring work','Configure models, plugins and scheduled tasks under your VOS account. In the creator workspace, turn ideas into drafts and plan a publishing schedule. Receive tasks through messaging bots and connect tools via MCP.'],
+ harness:['AI agents','ViviHarness · Automate recurring work','Configure models, plugins and scheduled tasks under your VOS account. In the creator workspace, turn ideas into drafts and plan a publishing schedule. Receive tasks through messaging bots and connect tools via MCP.'],
  office:['Office','V-Office · Start with a template','Choose a Word, Excel or PowerPoint template in your browser to create reports, spreadsheets and slides. Preview and edit existing files directly in VOS.'],
  hybrag:['Knowledge','HybRAG · Trace answers to their sources','Import documents and meeting transcripts into a knowledge base. Read the cited passages or follow an audio citation to replay the relevant recording.'],
  voice:['Speech','V-Voice · Transcribe recordings and read text aloud','Upload audio for transcription or choose a voice to read text aloud. Start a live conversation in English or Chinese.'],
@@ -48,7 +48,7 @@ const translations = {
 }
 const desktop=[platform.find(([id])=>id==="harness"),...viviAgents]
 const chapters = {
- ViviPI:['doxcnUICtX51P5HghD3zoSlxDJe','doxcnOxgMbZWTv2EIYEuagqoC8g'],
+ ViviPi:['doxcnUICtX51P5HghD3zoSlxDJe','doxcnOxgMbZWTv2EIYEuagqoC8g'],
  ViviCode:['doxcn0Q8q2lNl1rc49Hz9dL2Std','doxcnFW9lHGJ5HVLFWz76jtogfh'],
  ViviChamber:['doxcnuKf6BpLXCYyVcNlNbTPkhb','doxcnwEtTvkJ1IkEGv3g2Dx5Zkc']
 }
@@ -66,14 +66,14 @@ function Gallery({items,en}){
  const t=window.vaiLocales[locale]
  const group=isShared?t.shared:isPlatform?t.platform:document.querySelector('#apps h2').textContent
  const localized=t.items?items.map(([id])=>[id,...t.items[id]]):en?items.map(([id])=>[id,...translations[id]]):items
- const apps=items===desktop?localized.map(([id,label,...rest])=>[id,id==='harness'?'v-harness':label,...rest]):localized
+ const apps=items===desktop?localized.map(([id,label,...rest])=>[id,id==='harness'?'ViviHarness':label,...rest]):localized
  const lightbox=React.useRef(null)
  const [key,set]=useState(apps[0][0])
  const pi=key==='pi-workspace'
  const folder=locale==='zh-CN'||key==='gitea'?'':t.screens?.includes(key)?locale+'/':'en/'
  const src=key==='track'?(locale==='zh-CN'?'track.svg':'track-'+locale+'.svg'):folder+key+'.webp'+(items===desktop?'?v=20':key==='inference'?'?v=18':'')
  const [,name,title,body,prompt]=apps.find(([id])=>id===key)
- const alt=isShared?'ViviPI · '+name:title
+ const alt=isShared?'ViviPi · '+name:title
  return <>
  {isPlatform ? <div className="scenes" role="group" aria-label={group}>
  {apps.map(([id,label,title])=><button key={id} aria-pressed={key===id} onClick={()=>set(id)}>{label}<span>{title.split(' · ')[0]}</span></button>)}
@@ -83,7 +83,7 @@ function Gallery({items,en}){
    <span className="example-label">{t.example} · {pi ? t.ocr : key==='code-chat' ? t.check : t.notes}</span>
    <strong>{pi?'/ V-Scheduler':key==='code-chat'?'@ V-Scheduler':'@ HybRAG'}</strong>{prompt}</blockquote>}
  <button className="shot" aria-label={t.enlarge+' '+alt} onClick={()=>lightbox.current.showModal()}><img key={key} src={src} alt={alt}/></button>
- <div className="zoom">{items===desktop && key==="harness" && <span>{t.web}</span>}{isShared && <span>ViviPI · {t.sample}</span>}<button onClick={()=>lightbox.current.showModal()}>{t.fullscreen}</button><a href={src} target="_blank" rel="noopener">{t.original}</a></div>
+ <div className="zoom">{items===desktop && key==="harness" && <span>{t.web}</span>}{isShared && <span>ViviPi · {t.sample}</span>}<button onClick={()=>lightbox.current.showModal()}>{t.fullscreen}</button><a href={src} target="_blank" rel="noopener">{t.original}</a></div>
  <dialog ref={lightbox} aria-label={name} onClick={e=>e.currentTarget.close()}><button aria-label={t.close}>×</button><img src={src} alt={alt}/></dialog></>
 }
 

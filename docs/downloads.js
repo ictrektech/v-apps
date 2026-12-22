@@ -12,8 +12,9 @@
    const version=release.tag_name.replace(/^v/,'')
    const vosId={ViviCode:'zcode',ViviChamber:'openchamber'}[app.id] || app.id
    app.querySelectorAll('div a').forEach((link,i)=>{
-     const filename=(i===3?vosId+'_':app.id+'-')+version+endings[i]
-     const asset=release.assets.find(a=>a.name===filename &&
+     const names=app.id==='v-harness'?['ViviHarness','v-harness']:app.id==='ViviPI'?['ViviPi','ViviPI']:[i===3?vosId:app.id]
+     const filenames=names.map(name=>name+(i===3?'_':'-')+version+endings[i])
+     const asset=release.assets.find(a=>filenames.includes(a.name) &&
        a.browser_download_url.startsWith(prefix) && (!a.state || a.state==='uploaded'))
      if(asset){
        link.href=asset.browser_download_url
