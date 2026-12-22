@@ -151,3 +151,6 @@ html:lang(ko){word-break:keep-all}
  nav a[href]{font-size:12px}
  #shared>div:first-child *{font-size:11px}
 }
+article div a[aria-disabled=true]{color:#59616f;background:#f0f2f5;cursor:default;overflow-wrap:anywhere}
+article div a[aria-disabled=true] small{display:block;font-size:.85em;color:inherit}
+@media(max-width:480px){#gallery [role=radio]{font-size:clamp(10px,2.65vw,13px);padding-inline:0}}

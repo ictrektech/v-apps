@@ -1,5 +1,14 @@
 const snapshot = 
 {
+  "v-harness": {
+    "tag_name": "v0.3.0-rc.1.vos.03",
+    "assets": [
+      {
+        "name": "v-harness_0.3.0-rc.1.vos.03_pull.tar",
+        "browser_download_url": "https://github.com/ictrektech/v-harness/releases/download/v0.3.0-rc.1.vos.03/v-harness_0.3.0-rc.1.vos.03_pull.tar"
+      }
+    ]
+  },
   "ViviChamber": {
     "tag_name": "v2.10.2-vos.04",
     "assets": [

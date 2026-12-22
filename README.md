@@ -12,4 +12,8 @@ https://vai.vivibit.com/ 由 main 分支的 docs 目录发布。
 
 静态内容在 docs/index.html 中通过 data-key 对应 docs/locales.js，简体中文和英文保留正文与 data-en。交互内容见 gallery.jsx、docs/locales.js 和 docs/downloads.js。截图保留完整界面和原始比例，使用示例数据，排除报错、隐私信息和加载画面。简体图在 docs/，其他语言在对应子目录。新增译本截图后在 locales.js 对应语言的 screens 中登记文件名（不含扩展名），缺少的界面回退至英文。Gitea 共用英文截图，轨迹示意图按语言分别提供。
 
-ViviPI 仅提供桌面安装包。下载区按 GitHub 最新正式发布的文件名匹配 Mac arm64、Mac x64 和 Windows x64，查询失败或文件不全时保留 `docs/releases.js` 中的下载链接。ViviPI 的中英文完整项目工作区截图分别放在 `docs/` 和对应的英文目录 `docs/en/`。
+ViviPI 仅提供桌面安装包。下载区按 GitHub 最新正式发布的文件名匹配 Mac arm64、Mac x64 和 Windows x64，查询失败时保留 `docs/releases.js` 中的下载链接。ViviPI 的中英文完整项目工作区截图分别放在 `docs/` 和对应的英文目录 `docs/en/`。
+
+v-harness 排在 Agent 展示和下载区首位，采用 VOS 网页版截图。按最新正式发布逐项匹配 v-harness-<版本>-mac-arm64.dmg、-mac-x64.dmg、-win-x64.exe 和 v-harness_<版本>_pull.tar。缺失的平台显示暂无下载文件，刷新页面后自动获取新链接。
+
+各语言的文案按当地用户的习惯独立撰写，保留产品名称、操作含义和权限提示。繁体中文采用台湾常用词汇与句式，避免直接转换简体字。示例提问采用当地用户实际会向助手提出请求的说法。更新后检查七种语言在手机和桌面上的显示效果。
