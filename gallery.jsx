@@ -67,7 +67,6 @@ function Gallery({items,en}){
  const group=isShared?t.shared:isPlatform?t.platform:document.querySelector('#apps h2').textContent
  const localized=t.items?items.map(([id])=>[id,...t.items[id]]):en?items.map(([id])=>[id,...translations[id]]):items
  const apps=items===desktop?localized.map(([id,label,...rest])=>[id,id==='harness'?'ViviHarness':label,...rest]):localized
- const lightbox=React.useRef(null)
  const [key,set]=useState(apps[0][0])
  const pi=key==='pi-workspace'
  const folder=locale==='zh-CN'||key==='gitea'?'':t.screens?.includes(key)?locale+'/':'en/'
@@ -82,16 +81,35 @@ function Gallery({items,en}){
  {prompt && <blockquote>
    <span className="example-label">{t.example} · {pi ? t.ocr : key==='code-chat' ? t.check : t.notes}</span>
    <strong>{pi?'/ V-Scheduler':key==='code-chat'?'@ V-Scheduler':'@ HybRAG'}</strong>{prompt}</blockquote>}
- <button className="shot" aria-label={t.enlarge+' '+alt} onClick={()=>lightbox.current.showModal()}><img key={key} src={src} alt={alt}/></button>
- <div className="zoom">{items===desktop && key==="harness" && <span>{t.web}</span>}{isShared && <span>ViviPi · {t.sample}</span>}<button onClick={()=>lightbox.current.showModal()}>{t.fullscreen}</button><a href={src} target="_blank" rel="noopener">{t.original}</a></div>
+ <Screenshot {...{t,src,alt,name}} caption={items===desktop && key==="harness"?t.web:isShared?'ViviPi · '+t.sample:null}/></>
+}
+
+function NetworkHosts(){
+ const locale=document.documentElement.lang
+ const t=window.vaiLocales[locale]
+ const folder=locale==='zh-CN'?'':t.screens?.includes('agent-lan')?locale+'/':'en/'
+ return <>
+ <span>ViviCode · ViviChamber · ViviPi</span>
+ <h3>{t.lan.title}</h3><p>{t.lan.body}</p>
+ <Screenshot t={t} src={folder+'agent-lan.webp'} alt={t.lan.alt} name="ViviChamber"/>
+ </>
+}
+
+function Screenshot({t,src,alt,name,caption}){
+ const lightbox=React.useRef(null)
+ return <>
+ <button className="shot" aria-label={t.enlarge+' '+alt} onClick={()=>lightbox.current.showModal()}><img key={src} src={src} alt={alt}/></button>
+ <div className="zoom">{caption && <span>{caption}</span>}<button onClick={()=>lightbox.current.showModal()}>{t.fullscreen}</button><a href={src} target="_blank" rel="noopener">{t.original}</a></div>
  <dialog ref={lightbox} aria-label={name} onClick={e=>e.currentTarget.close()}><button aria-label={t.close}>×</button><img src={src} alt={alt}/></dialog></>
 }
 
+const lanRoot=createRoot(document.querySelector('#lan'))
 const sharedRoot=createRoot(document.querySelector('#shared'))
 const clientsRoot=createRoot(document.querySelector('#gallery'))
 const appsRoot=createRoot(document.querySelector('#platform'))
 function renderGalleries(){
  const en=!document.documentElement.lang.startsWith('zh')
+ lanRoot.render(<NetworkHosts/>)
  sharedRoot.render(<Gallery items={shared} en={en}/>)
  clientsRoot.render(<Gallery items={desktop} en={en}/>)
  appsRoot.render(<Gallery items={platform} en={en}/>)

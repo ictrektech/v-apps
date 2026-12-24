@@ -1,5 +1,10 @@
 window.vaiLocales = {
   "zh-CN": {
+    "lan": {
+      "title": "在侧边栏切换 VOS 主机",
+      "body": "桌面端会自动发现局域网内的 VOS 主机。选择要添加的主机，登录后保存即可。点击左侧的主机名，就能在右侧打开它的 VOS 页面。即使 IP 地址变了，客户端也会在核验证书后自动重连。",
+      "alt": "ViviChamber 左侧展开了两台 VOS 主机，右侧显示 Studio 的应用管理页面"
+    },
     "language": "语言",
     "auto": "跟随浏览器",
     "instructions": "使用说明",
@@ -21,6 +26,11 @@ window.vaiLocales = {
     "web": "VOS 网页版"
   },
   "en": {
+    "lan": {
+      "title": "Switch VOS hosts from the sidebar",
+      "body": "The desktop app automatically finds VOS hosts on your local network. Choose a host and sign in to add it. Click a host in the sidebar to open its VOS dashboard on the right. If its IP address changes, the app verifies the host’s certificate and reconnects automatically.",
+      "alt": "ViviChamber lists two VOS hosts on the left and shows Studio’s app management page on the right"
+    },
     "language": "Language",
     "auto": "Use browser language",
     "instructions": "User guide",
@@ -42,6 +52,11 @@ window.vaiLocales = {
     "web": "VOS web interface"
   },
   "fr": {
+    "lan": {
+      "title": "Passez d’un hôte VOS à l’autre depuis la barre latérale",
+      "body": "L’application de bureau détecte automatiquement les hôtes VOS du réseau local. Pour ajouter un hôte, sélectionnez-le et connectez-vous. Cliquez sur un hôte à gauche pour afficher son interface VOS à droite. Si son adresse IP change, l’application vérifie son certificat et se reconnecte automatiquement.",
+      "alt": "Dans ViviChamber, deux hôtes VOS figurent à gauche et la page de gestion des applications de Studio s’affiche à droite"
+    },
     "title": "VAI · Applications et téléchargements | VIVIBIT",
     "meta": "Découvrez les applications VOS et le matériel VIVIBIT. Téléchargez ViviHarness, ViviCode, ViviChamber ou ViviPi et consultez les guides de prise en main.",
     "agents": "ViviAgent",
@@ -190,6 +205,7 @@ window.vaiLocales = {
       ]
     },
     "screens": [
+      "agent-lan",
       "chamber-chat",
       "pi-workspace",
       "inference",
@@ -200,6 +216,11 @@ window.vaiLocales = {
     "web": "Interface web de VOS"
   },
   "ja": {
+    "lan": {
+      "title": "サイドバーから VOS ホストを切り替え",
+      "body": "デスクトップ版では、同じネットワーク上の VOS ホストが自動で見つかります。使いたいホストを選び、ログインして追加します。左のサイドバーでホストを選ぶと、右側にそのホストの VOS 画面が開きます。IP アドレスが変わっても、証明書を確認して自動で再接続します。",
+      "alt": "ViviChamber の左側に 2 台の VOS ホスト、右側に Studio のアプリ管理画面が表示されています"
+    },
     "title": "VAI アプリとダウンロード · VIVIBIT",
     "meta": "VIVIBIT のハードウェアと VOS アプリの紹介、VAI ガイド、デスクトップ AI エージェントのダウンロード。",
     "agents": "ViviAgent",
@@ -348,6 +369,7 @@ window.vaiLocales = {
       ]
     },
     "screens": [
+      "agent-lan",
       "code-chat",
       "chamber-chat",
       "harness",
@@ -360,6 +382,11 @@ window.vaiLocales = {
     "web": "VOS ブラウザー版"
   },
   "ko": {
+    "lan": {
+      "title": "사이드바에서 VOS 호스트 전환하기",
+      "body": "데스크톱 앱이 같은 네트워크에 있는 VOS 호스트를 자동으로 찾습니다. 추가할 호스트를 선택하고 로그인하세요. 왼쪽 사이드바에서 호스트를 클릭하면 오른쪽에 해당 호스트의 VOS 화면이 열립니다. IP 주소가 바뀌어도 인증서를 확인한 뒤 자동으로 다시 연결합니다.",
+      "alt": "ViviChamber 왼쪽에 VOS 호스트 두 대가 표시되고 오른쪽에 Studio의 앱 관리 화면이 열린 모습"
+    },
     "title": "VAI 앱 소개 및 다운로드 · VIVIBIT",
     "meta": "VIVIBIT 하드웨어와 VOS 앱을 살펴보세요. ViviHarness, ViviCode, ViviChamber, ViviPi를 다운로드하고 사용법을 확인할 수 있습니다.",
     "agents": "ViviAgent",
@@ -508,6 +535,7 @@ window.vaiLocales = {
       ]
     },
     "screens": [
+      "agent-lan",
       "code-chat",
       "chamber-chat",
       "pi-workspace",
@@ -520,6 +548,11 @@ window.vaiLocales = {
     "web": "VOS 웹 화면"
   },
   "ru": {
+    "lan": {
+      "title": "Переключайтесь между хостами VOS на боковой панели",
+      "body": "Настольное приложение само найдёт хосты VOS в локальной сети. Чтобы добавить хост, выберите его и войдите в систему. Выберите хост слева, и справа откроется его интерфейс VOS. Если IP-адрес изменится, приложение проверит сертификат хоста и автоматически восстановит соединение.",
+      "alt": "В окне ViviChamber слева видны два хоста VOS, справа открыта страница управления приложениями на хосте Studio"
+    },
     "title": "Приложения и загрузки VAI · VIVIBIT",
     "meta": "Познакомьтесь с устройствами VIVIBIT и приложениями VOS. Скачайте ViviHarness, ViviCode, ViviChamber или ViviPi и узнайте, как начать работу.",
     "agents": "ViviAgent",
@@ -668,6 +701,7 @@ window.vaiLocales = {
       ]
     },
     "screens": [
+      "agent-lan",
       "code-chat",
       "harness",
       "hybrag",
@@ -679,6 +713,11 @@ window.vaiLocales = {
     "web": "Веб-интерфейс VOS"
   },
   "zh-TW": {
+    "lan": {
+      "title": "從側邊欄切換 VOS 主機",
+      "body": "桌面版會自動找出區域網路上的 VOS 主機。選擇想連線的主機，登入後即可儲存連線設定。點選左側的主機名稱，右側就會開啟該主機的 VOS 頁面。若 IP 位址變更，用戶端會在確認憑證相符後自動重新連線。",
+      "alt": "ViviChamber 左側列出兩台 VOS 主機，右側顯示 Studio 的應用程式管理頁面"
+    },
     "language": "語言",
     "auto": "使用瀏覽器的語言",
     "instructions": "使用說明（簡體中文）",
@@ -827,6 +866,7 @@ window.vaiLocales = {
       ]
     },
     "screens": [
+      "agent-lan",
       "chamber-chat",
       "pi-workspace",
       "hybrag",

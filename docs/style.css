@@ -125,6 +125,10 @@ html:not(:lang(zh)) #manual .actions{flex-direction:row-reverse}
 @media(max-width:600px){#ViviPI div a:last-child{grid-column:1/-1}}
 
 #shared .shot{max-width:1050px}
+#lan{padding-top:clamp(56px,7vw,100px)}
+#lan>span{font-size:15px;font-weight:600;color:#354e85}
+#lan h3{margin:10px auto 0;max-width:880px;text-wrap:balance}
+#lan .zoom{flex-wrap:wrap;row-gap:8px}
 #shared .shot:has(img[src*="control"]),#shared .shot:has(img[src*="hosts"]){max-width:880px}
 #shared .zoom{flex-wrap:wrap;row-gap:8px}
 #shared .zoom span{color:#485469}
