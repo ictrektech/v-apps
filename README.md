@@ -14,7 +14,7 @@ https://vai.vivibit.com/ 由 main 分支的 docs 目录发布。
 
 ViviPI 仅提供桌面安装包。下载区按 GitHub 最新正式发布的文件名匹配 Mac arm64、Mac x64 和 Windows x64，查询失败时保留 `docs/index.html` 中的下载链接。ViviPI 的中英文完整项目工作区截图分别放在 `docs/` 和对应的英文目录 `docs/en/`。
 
-ViviAgent 的局域网主机介绍位于 #lan，适用于 ViviCode、ViviChamber 和 ViviPi 桌面版。更新 agent-lan.webp 时，用 ViviChamber 完整窗口截图，左侧展开至少两台 VOS 主机，右侧打开选中主机的应用管理页面。客户端与 VOS 分别切换为目标语言，缺少对应语言时使用英文。
+ViviAgent 的局域网主机介绍位于 #lan，适用于全部四款 ViviAgent 桌面客户端。更新 agent-lan.webp 时，用 ViviChamber 完整窗口截图，左侧展开至少两台 VOS 主机，右侧打开选中主机的应用管理页面。客户端与 VOS 分别切换为目标语言，缺少对应语言时使用英文。
 
 ViviAgent 系列包括 ViviHarness、ViviCode、ViviChamber 和 ViviPi。ViviHarness 排在 Agent 展示和下载区首位，采用 VOS 网页版截图。按最新正式发布逐项匹配 ViviHarness-<版本>-mac-arm64.dmg、-mac-x64.dmg、-win-x64.exe 和 ViviHarness_<版本>_pull.tar，兼容旧名 v-harness。缺失的平台显示暂无下载文件，刷新页面后自动获取新链接。
 

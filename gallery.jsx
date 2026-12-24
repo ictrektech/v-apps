@@ -89,7 +89,7 @@ function NetworkHosts(){
  const t=window.vaiLocales[locale]
  const folder=locale==='zh-CN'?'':t.screens?.includes('agent-lan')?locale+'/':'en/'
  return <>
- <span>ViviCode · ViviChamber · ViviPi</span>
+ <span>ViviAgent</span>
  <h3>{t.lan.title}</h3><p>{t.lan.body}</p>
  <Screenshot t={t} src={folder+'agent-lan.webp'} alt={t.lan.alt} name="ViviChamber"/>
  </>
