@@ -1,5 +1,5 @@
 ;(() => {
- const endings=['-mac-arm64.dmg','-mac-x64.dmg','-win-x64.exe','_pull.tar']
+ const endings={mac:'-mac-arm64.dmg',windows:'-win-x64.exe',vos:'_pull.tar'}
  const apps=document.querySelectorAll('#download article')
  async function refresh(app){
    const repo='ictrektech/'+app.id
@@ -11,9 +11,11 @@
    const prefix='https://github.com/'+repo+'/releases/download/'+release.tag_name+'/'
    const version=release.tag_name.replace(/^v/,'')
    const vosId={ViviCode:'zcode',ViviChamber:'openchamber'}[app.id] || app.id
-   app.querySelectorAll('div a').forEach((link,i)=>{
-     const names=app.id==='v-harness'?['ViviHarness','v-harness']:app.id==='ViviPI'?['ViviPi','ViviPI']:[i===3?vosId:app.id]
-     const filenames=names.map(name=>name+(i===3?'_':'-')+version+endings[i])
+   app.querySelectorAll('a[data-platform]').forEach(link=>{
+     const platform=link.dataset.platform
+     const isVos=platform==='vos'
+     const names=app.id==='v-harness'?['ViviHarness','v-harness']:app.id==='ViviPI'?['ViviPi','ViviPI']:[isVos?vosId:app.id]
+     const filenames=names.map(name=>name+(isVos?'_':'-')+version+endings[platform])
      const asset=release.assets.find(a=>filenames.includes(a.name) &&
        a.browser_download_url.startsWith(prefix) && (!a.state || a.state==='uploaded'))
      if(asset){
