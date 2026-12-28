@@ -6,6 +6,8 @@ https://vai.vivibit.com/ 由 main 分支的 docs 目录发布。
 
 修改 gallery.jsx 后，将文件复制到独立构建目录，安装 react@19.3.1、react-dom@19.3.1、glisse@1.0.2 和 esbuild@0.28.2，运行 `npx esbuild gallery.jsx --bundle --minify --legal-comments=linked --outfile=gallery.js`，将 gallery.js 和 gallery.js.LEGAL.txt 同步到 docs。
 
+导航栏和首页的下载按钮指向移动端下载区 `#connect`，其下方的 `#download` 仍可直达 ViviAgent。VIVIBIT Connect 的图标和三张英文截图取自 [App Store](https://apps.apple.com/us/app/vivibit-connect/id6760390147)，保存在 `docs/connect/`。七种语言共用原图，按钮和图片说明随网站语言切换。Android 下载地址公布前保持按钮禁用。
+
 ## 网站语言
 
 网站跟随浏览器首选语言，支持简体中文、繁體中文、English、日本語、한국어、Русский 和 Français。其他语言使用英文。导航菜单可手动切换或恢复自动选择，偏好存于 localStorage 的 vai.language。两种中文链接到中文手册，其余语言链接到英文手册。

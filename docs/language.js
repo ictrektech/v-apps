@@ -17,6 +17,17 @@
   let choice
   try { choice = localStorage.getItem('vai.language') } catch {}
   picker.value = Object.hasOwn(names,choice) ? choice : 'auto'
+  const shots = document.querySelectorAll('#connect .shot')
+  const preview = document.querySelector('#connect dialog')
+  const image = preview.querySelector('img')
+  shots.forEach(button => button.onclick = () => {
+    const shot = button.querySelector('img')
+    image.src = shot.src
+    image.alt = shot.alt
+    preview.setAttribute('aria-label', shot.alt)
+    preview.showModal()
+  })
+  preview.onclick = () => preview.close()
   function apply() {
     const lang = picker.value === 'auto' ? browserLanguage() : picker.value
     const strings = window.vaiLocales[lang]
@@ -32,6 +43,12 @@
       else if (lang === 'zh-CN') node.innerHTML = original
       else node.textContent = text
     }
+    shots.forEach((button, i) => {
+      const alt = 'VIVIBIT Connect · ' + strings.connectShots[i]
+      button.querySelector('img').alt = alt
+      button.setAttribute('aria-label', strings.enlarge + ' ' + alt)
+    })
+    preview.querySelector('button').setAttribute('aria-label', strings.close)
     const index = lang.startsWith('zh') ? 0 : 1
     guides.forEach((a, i) => a.classList.toggle('primary', i === index))
     mail.href = recipient + '?subject=' + encodeURIComponent(strings.subject)
