@@ -177,7 +177,6 @@ article div a[href]::after{content:" ↓"}
 #connect .actions>*{display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;text-align:left;border:0;border-radius:15px;padding:11px 6px;min-height:66px;align-self:stretch}
 #connect .primary{background:#11151d;color:white}
 #connect .primary:hover{background:#262e3c;transform:translateY(-2px)}
-#connect .actions button{color:#59677d;background:#e2e9f4;cursor:default;transform:none}
 #connect svg{width:29px;flex:none;fill:currentColor}
 #connect strong,#connect small{display:block;line-height:1.25}
 #connect strong{font-size:19px;letter-spacing:-.02em}

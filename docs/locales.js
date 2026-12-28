@@ -3,7 +3,7 @@ window.vaiLocales = {
     "desktopLink": "ViviAgent 桌面版",
     "connectBody": "用 iPhone 或 iPad 查看设备状态、管理文件，还能在设备间快速传输文件。",
     "connectStore": "下载 iOS 版",
-    "connectAndroid": "暂未开放下载",
+    "connectAndroid": "下载 APK",
     "connectShots": ["设备概览", "发现设备", "浏览文件"],
     "lan": {
       "title": "在侧边栏切换 VOS 主机",
@@ -35,7 +35,7 @@ window.vaiLocales = {
     "desktopLink": "ViviAgent for desktop",
     "connectBody": "Check device status, manage files and transfer them between devices from your iPhone or iPad.",
     "connectStore": "Download for iOS",
-    "connectAndroid": "Not yet available",
+    "connectAndroid": "Download APK",
     "connectShots": ["Device overview", "Discover devices", "Browse files"],
     "lan": {
       "title": "Switch VOS hosts from the sidebar",
@@ -67,7 +67,7 @@ window.vaiLocales = {
     "desktopLink": "ViviAgent pour ordinateur",
     "connectBody": "Depuis votre iPhone ou iPad, consultez l’état de vos appareils, gérez vos fichiers et transférez-les rapidement d’un appareil à l’autre.",
     "connectStore": "Télécharger sur iOS",
-    "connectAndroid": "Pas encore disponible",
+    "connectAndroid": "Télécharger l’APK",
     "connectShots": ["État de l’appareil", "Détection des appareils", "Parcourir les fichiers"],
     "lan": {
       "title": "Passez d’un hôte VOS à l’autre depuis la barre latérale",
@@ -232,7 +232,7 @@ window.vaiLocales = {
     "desktopLink": "ViviAgent デスクトップ版",
     "connectBody": "iPhone や iPad でデバイスの状態を確認したり、ファイルを管理したりできます。デバイス間のファイル転送もスムーズです。",
     "connectStore": "iOS 版を入手",
-    "connectAndroid": "準備中",
+    "connectAndroid": "APK をダウンロード",
     "connectShots": ["デバイスの概要", "デバイスの検出", "ファイル一覧"],
     "lan": {
       "title": "サイドバーから VOS ホストを切り替え",
@@ -399,7 +399,7 @@ window.vaiLocales = {
     "desktopLink": "ViviAgent 데스크톱 버전",
     "connectBody": "iPhone이나 iPad에서 기기 상태를 확인하고 파일을 관리하세요. 기기 간에 파일도 빠르게 주고받을 수 있습니다.",
     "connectStore": "iOS용 다운로드",
-    "connectAndroid": "출시 준비 중",
+    "connectAndroid": "APK 다운로드",
     "connectShots": ["기기 개요", "기기 검색", "파일 목록"],
     "lan": {
       "title": "사이드바에서 VOS 호스트 전환하기",
@@ -566,7 +566,7 @@ window.vaiLocales = {
     "desktopLink": "ViviAgent для компьютера",
     "connectBody": "Следите за состоянием устройств, управляйте файлами и быстро передавайте их между устройствами с iPhone или iPad.",
     "connectStore": "Скачать для iOS",
-    "connectAndroid": "Пока недоступно",
+    "connectAndroid": "Скачать APK",
     "connectShots": ["Обзор устройства", "Поиск устройств", "Просмотр файлов"],
     "lan": {
       "title": "Переключайтесь между хостами VOS на боковой панели",
@@ -732,7 +732,7 @@ window.vaiLocales = {
     "desktopLink": "ViviAgent 桌面版",
     "connectBody": "透過 iPhone 或 iPad 查看裝置狀態、管理檔案，還能在裝置間快速傳送檔案。",
     "connectStore": "下載 iOS 版",
-    "connectAndroid": "尚未開放下載",
+    "connectAndroid": "下載 APK",
     "connectShots": ["裝置概覽", "尋找裝置", "瀏覽檔案"],
     "lan": {
       "title": "從側邊欄切換 VOS 主機",
