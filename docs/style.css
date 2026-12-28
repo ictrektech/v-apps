@@ -208,3 +208,9 @@ article div a[href]::after{content:" ↓"}
  #connect strong{font-size:16px}
  #connect small{font-size:11px}
 }
+
+#connect .desktop-link{position:fixed;z-index:3;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:0 18px;min-height:44px;white-space:nowrap;border-radius:24px;background:#ffffffed;color:#065ebc;box-shadow:0 3px 16px #143f7921,0 0 0 1px #1557a31a;font-size:15px;font-weight:600;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}
+#connect .desktop-link.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+#connect .desktop-link:hover{background:white;color:#004893}
+#connect .desktop-link svg{width:18px;fill:none}
+@media(prefers-reduced-motion:reduce){#connect .desktop-link{transition:none}}

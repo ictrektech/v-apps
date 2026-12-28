@@ -1,4 +1,16 @@
 ;(() => {
+ const mobile=document.querySelector('#connect')
+ const hint=mobile.querySelector('.desktop-link')
+ const title=document.querySelector('#download h2')
+ function syncHint(){
+   const show=mobile.getBoundingClientRect().top <= innerHeight*.35 && title.getBoundingClientRect().top > innerHeight-32
+   hint.classList.toggle('is-visible',show)
+ }
+ window.addEventListener('scroll',syncHint,{passive:true})
+ window.addEventListener('resize',syncHint)
+ window.addEventListener('vai-language',syncHint)
+ syncHint()
+
  const endings={mac:'-mac-arm64.dmg',windows:'-win-x64.exe',vos:'_pull.tar'}
  const apps=document.querySelectorAll('#download article')
  async function refresh(app){

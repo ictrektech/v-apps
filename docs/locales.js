@@ -1,5 +1,6 @@
 window.vaiLocales = {
   "zh-CN": {
+    "desktopLink": "ViviAgent 桌面版",
     "connectBody": "用 iPhone 或 iPad 查看设备状态、管理文件，还能在设备间快速传输文件。",
     "connectStore": "下载 iOS 版",
     "connectAndroid": "暂未开放下载",
@@ -30,6 +31,7 @@ window.vaiLocales = {
     "web": "VOS 网页版"
   },
   "en": {
+    "desktopLink": "ViviAgent for desktop",
     "connectBody": "Check device status, manage files and transfer them between devices from your iPhone or iPad.",
     "connectStore": "Download for iOS",
     "connectAndroid": "Not yet available",
@@ -60,6 +62,7 @@ window.vaiLocales = {
     "web": "VOS web interface"
   },
   "fr": {
+    "desktopLink": "ViviAgent pour ordinateur",
     "connectBody": "Depuis votre iPhone ou iPad, consultez l’état de vos appareils, gérez vos fichiers et transférez-les rapidement d’un appareil à l’autre.",
     "connectStore": "Télécharger sur iOS",
     "connectAndroid": "Pas encore disponible",
@@ -228,6 +231,7 @@ window.vaiLocales = {
     "web": "Interface web de VOS"
   },
   "ja": {
+    "desktopLink": "ViviAgent デスクトップ版",
     "connectBody": "iPhone や iPad でデバイスの状態を確認したり、ファイルを管理したりできます。デバイス間のファイル転送もスムーズです。",
     "connectStore": "iOS 版を入手",
     "connectAndroid": "準備中",
@@ -398,6 +402,7 @@ window.vaiLocales = {
     "web": "VOS ブラウザー版"
   },
   "ko": {
+    "desktopLink": "ViviAgent 데스크톱 버전",
     "connectBody": "iPhone이나 iPad에서 기기 상태를 확인하고 파일을 관리하세요. 기기 간에 파일도 빠르게 주고받을 수 있습니다.",
     "connectStore": "iOS용 다운로드",
     "connectAndroid": "출시 준비 중",
@@ -568,6 +573,7 @@ window.vaiLocales = {
     "web": "VOS 웹 화면"
   },
   "ru": {
+    "desktopLink": "ViviAgent для компьютера",
     "connectBody": "Следите за состоянием устройств, управляйте файлами и быстро передавайте их между устройствами с iPhone или iPad.",
     "connectStore": "Скачать для iOS",
     "connectAndroid": "Пока недоступно",
@@ -737,6 +743,7 @@ window.vaiLocales = {
     "web": "Веб-интерфейс VOS"
   },
   "zh-TW": {
+    "desktopLink": "ViviAgent 桌面版",
     "connectBody": "透過 iPhone 或 iPad 查看裝置狀態、管理檔案，還能在裝置間快速傳送檔案。",
     "connectStore": "下載 iOS 版",
     "connectAndroid": "尚未開放下載",
