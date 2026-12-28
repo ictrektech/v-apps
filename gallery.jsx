@@ -4,7 +4,6 @@ import {SegmentedControl} from 'glisse'
 const shared=[
  ['agent-mail','邮箱','在邮箱里读信，回到对话起草回复','在收件箱里找到邮件，点开就能在旁边读到全文。经你授权，Agent 可以帮你提炼要点、起草回复。发送前，记得核对收件人和正文。'],
  ['agent-control','桌面控制','用语音或文字告诉 Agent 怎么操作','在 MiniSkydive 和 Freefall 之间切换，分别选择视觉模型和语音识别服务。启动控制后，屏幕内容会发送给所选模型。按 Esc 可中断任务。'],
- ['agent-hosts','多主机管理','在多台 VOS 主机间查找应用和模型','连上多台主机后，可以直接搜索应用或模型，也可以展开每台主机查看详细列表。服务出现异常时，先让 Agent 查找原因，再决定是否按建议修复。'],
 ]
 
 const viviAgents=[
@@ -29,7 +28,6 @@ const platform=[
 const translations = {
  'agent-mail':['Mail','Read a message and draft a reply','Search your inbox and open an email without losing sight of the message list. With your permission, the agent can summarize the thread and draft a reply. Check the recipients and read through the draft before you send it.'],
  'agent-control':['Desktop control','Control your computer by voice or keyboard','Choose MiniSkydive or Freefall and set a vision model and speech recognition service for each. While the agent controls your computer, it sends screenshots to the model you selected. Press Esc to interrupt a task.'],
- 'agent-hosts':['VOS hosts','Find apps and models across VOS hosts','Check which hosts are connected, search for an app or model, and expand a host to see what’s available. Ask the agent to diagnose a service issue and review the proposed fix before approving it.'],
  'code-chat':['ViviCode','ViviCode · Coding, documents and automation','Ask ViviCode to walk you through a codebase, build a feature or track down a bug. Use plugins to work with spreadsheets, write reports and create presentations, or schedule recurring tasks. Connect to VOS to run models, use apps, check device health and troubleshoot problems.','Are the inference services on this VOS host healthy? Show me which models are running and how much GPU memory each one uses. Leave the settings as they are.'],
  'pi-workspace':['ViviPi','ViviPi · Projects and desktop control','Manage projects, switch models and extend workflows with plugins. Tell MiniSkydive what you want done on screen. Once connected to VOS, type / to choose a host or an app skill. Ask ViviPi to run a model or troubleshoot a service, then review each proposed fix before it runs.','Check the OCR service on my VOS host. Which models are running on which nodes? If you find a connection problem, suggest a fix and wait for my approval before changing anything.'],
  'chamber-chat':['ViviChamber','ViviChamber · A workspace for projects and agents','Organize conversations by project in ViviChamber. Choose models and agents to write code, review changes, research topics and organize documents. Connect to VOS to run models, use apps, manage devices and troubleshoot issues.','Find last week’s project meeting notes in the VOS knowledge base. What did we agree to do, who’s responsible and when is each item due? Link each task to the original notes.'],
@@ -65,14 +63,16 @@ function Gallery({items,en}){
  const locale=document.documentElement.lang
  const t=window.vaiLocales[locale]
  const group=isShared?t.shared:isPlatform?t.platform:document.querySelector('#apps h2').textContent
- const localized=t.items?items.map(([id])=>[id,...t.items[id]]):en?items.map(([id])=>[id,...translations[id]]):items
+ const localized=t.items?items.map(([id])=>[id,...t.items[id]]):en?items.map(([id])=>[id,...translations[id]]):[...items]
+ if(isShared) localized.push(['agent-lan',t.lan.label,t.lan.title,t.lan.body])
  const apps=items===desktop?localized.map(([id,label,...rest])=>[id,id==='harness'?'ViviHarness':label,...rest]):localized
  const [key,set]=useState(apps[0][0])
  const pi=key==='pi-workspace'
  const folder=locale==='zh-CN'||key==='gitea'?'':t.screens?.includes(key)?locale+'/':'en/'
  const src=key==='track'?(locale==='zh-CN'?'track.svg':'track-'+locale+'.svg'):folder+key+'.webp'+(items===desktop?'?v=20':key==='inference'?'?v=18':'')
  const [,name,title,body,prompt]=apps.find(([id])=>id===key)
- const alt=isShared?'ViviPi · '+name:title
+ const sampleApp=key==='agent-lan'?'ViviChamber':'ViviPi'
+ const alt=key==='agent-lan'?t.lan.alt:isShared?sampleApp+' · '+name:title
  return <>
  {isPlatform ? <div className="scenes" role="group" aria-label={group}>
  {apps.map(([id,label,title])=><button key={id} aria-pressed={key===id} onClick={()=>set(id)}>{label}<span>{title.split(' · ')[0]}</span></button>)}
@@ -81,18 +81,7 @@ function Gallery({items,en}){
  {prompt && <blockquote>
    <span className="example-label">{t.example} · {pi ? t.ocr : key==='code-chat' ? t.check : t.notes}</span>
    <strong>{pi?'/ V-Scheduler':key==='code-chat'?'@ V-Scheduler':'@ HybRAG'}</strong>{prompt}</blockquote>}
- <Screenshot {...{t,src,alt,name}} caption={items===desktop && key==="harness"?t.web:isShared?'ViviPi · '+t.sample:null}/></>
-}
-
-function NetworkHosts(){
- const locale=document.documentElement.lang
- const t=window.vaiLocales[locale]
- const folder=locale==='zh-CN'?'':t.screens?.includes('agent-lan')?locale+'/':'en/'
- return <>
- <span>ViviAgent</span>
- <h3>{t.lan.title}</h3><p>{t.lan.body}</p>
- <Screenshot t={t} src={folder+'agent-lan.webp'} alt={t.lan.alt} name="ViviChamber"/>
- </>
+ <Screenshot {...{t,src,alt,name}} caption={items===desktop && key==="harness"?t.web:isShared?sampleApp+' · '+t.sample:null}/></>
 }
 
 function Screenshot({t,src,alt,name,caption}){
@@ -103,13 +92,11 @@ function Screenshot({t,src,alt,name,caption}){
  <dialog ref={lightbox} aria-label={name} onClick={e=>e.currentTarget.close()}><button aria-label={t.close}>×</button><img src={src} alt={alt}/></dialog></>
 }
 
-const lanRoot=createRoot(document.querySelector('#lan'))
 const sharedRoot=createRoot(document.querySelector('#shared'))
 const clientsRoot=createRoot(document.querySelector('#gallery'))
 const appsRoot=createRoot(document.querySelector('#platform'))
 function renderGalleries(){
  const en=!document.documentElement.lang.startsWith('zh')
- lanRoot.render(<NetworkHosts/>)
  sharedRoot.render(<Gallery items={shared} en={en}/>)
  clientsRoot.render(<Gallery items={desktop} en={en}/>)
  appsRoot.render(<Gallery items={platform} en={en}/>)

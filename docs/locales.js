@@ -8,7 +8,8 @@ window.vaiLocales = {
     "lan": {
       "title": "在侧边栏切换 VOS 主机",
       "body": "桌面端会自动发现局域网内的 VOS 主机。选择要添加的主机，登录后保存即可。点击左侧的主机名，就能在右侧打开它的 VOS 页面。即使 IP 地址变了，客户端也会在核验证书后自动重连。",
-      "alt": "ViviChamber 左侧展开了两台 VOS 主机，右侧显示 Studio 的应用管理页面"
+      "alt": "ViviChamber 左侧展开了两台 VOS 主机，右侧显示 Studio 的应用管理页面",
+      "label": "VOS 主机"
     },
     "language": "语言",
     "auto": "跟随浏览器",
@@ -39,7 +40,8 @@ window.vaiLocales = {
     "lan": {
       "title": "Switch VOS hosts from the sidebar",
       "body": "The desktop app automatically finds VOS hosts on your local network. Choose a host and sign in to add it. Click a host in the sidebar to open its VOS dashboard on the right. If its IP address changes, the app verifies the host’s certificate and reconnects automatically.",
-      "alt": "ViviChamber lists two VOS hosts on the left and shows Studio’s app management page on the right"
+      "alt": "ViviChamber lists two VOS hosts on the left and shows Studio’s app management page on the right",
+      "label": "VOS hosts"
     },
     "language": "Language",
     "auto": "Use browser language",
@@ -70,7 +72,8 @@ window.vaiLocales = {
     "lan": {
       "title": "Passez d’un hôte VOS à l’autre depuis la barre latérale",
       "body": "L’application de bureau détecte automatiquement les hôtes VOS du réseau local. Pour ajouter un hôte, sélectionnez-le et connectez-vous. Cliquez sur un hôte à gauche pour afficher son interface VOS à droite. Si son adresse IP change, l’application vérifie son certificat et se reconnecte automatiquement.",
-      "alt": "Dans ViviChamber, deux hôtes VOS figurent à gauche et la page de gestion des applications de Studio s’affiche à droite"
+      "alt": "Dans ViviChamber, deux hôtes VOS figurent à gauche et la page de gestion des applications de Studio s’affiche à droite",
+      "label": "Hôtes VOS"
     },
     "title": "VAI · Applications et téléchargements | VIVIBIT",
     "meta": "Découvrez les applications VOS et le matériel VIVIBIT. Téléchargez ViviHarness, ViviCode, ViviChamber ou ViviPi et consultez les guides de prise en main.",
@@ -83,7 +86,7 @@ window.vaiLocales = {
     "get": "Télécharger ↓",
     "explore": "Voir les applications ›",
     "desktop": "ViviAgent",
-    "common": "La gamme ViviAgent comprend quatre applications. Découvrez ici comment utiliser ViviPi pour gérer vos e-mails, piloter votre ordinateur et administrer plusieurs hôtes VOS.",
+    "common": "ViviAgent propose quatre applications. Découvrez comment gérer vos e-mails, piloter votre ordinateur et passer d’un hôte VOS à l’autre.",
     "choose": "Choisissez votre ViviAgent",
     "connect": "Découvrez les possibilités de chaque agent en parcourant les onglets ci-dessous.",
     "local": "Exécutez vos modèles en local",
@@ -134,11 +137,6 @@ window.vaiLocales = {
         "Contrôle du PC",
         "Donner des instructions à la voix ou au clavier",
         "Pour MiniSkydive et Freefall, choisissez séparément le modèle de vision et le service de reconnaissance vocale. Pendant la prise de contrôle, des captures d’écran sont envoyées au modèle choisi. Appuyez sur Échap pour interrompre la tâche."
-      ],
-      "agent-hosts": [
-        "Hôtes VOS",
-        "Retrouver une application ou un modèle sur plusieurs hôtes",
-        "Vérifiez quels hôtes sont connectés. Lancez une recherche ou cliquez sur un hôte pour voir ses applications et ses modèles. En cas de panne, demandez un diagnostic à l’agent avant de valider le correctif."
       ],
       "code-chat": [
         "ViviCode",
@@ -239,7 +237,8 @@ window.vaiLocales = {
     "lan": {
       "title": "サイドバーから VOS ホストを切り替え",
       "body": "デスクトップ版では、同じネットワーク上の VOS ホストが自動で見つかります。使いたいホストを選び、ログインして追加します。左のサイドバーでホストを選ぶと、右側にそのホストの VOS 画面が開きます。IP アドレスが変わっても、証明書を確認して自動で再接続します。",
-      "alt": "ViviChamber の左側に 2 台の VOS ホスト、右側に Studio のアプリ管理画面が表示されています"
+      "alt": "ViviChamber の左側に 2 台の VOS ホスト、右側に Studio のアプリ管理画面が表示されています",
+      "label": "ホスト管理"
     },
     "title": "VAI アプリとダウンロード · VIVIBIT",
     "meta": "VIVIBIT のハードウェアと VOS アプリの紹介、VAI ガイド、デスクトップ AI エージェントのダウンロード。",
@@ -252,7 +251,7 @@ window.vaiLocales = {
     "get": "ダウンロード ↓",
     "explore": "アプリを見る ›",
     "desktop": "ViviAgent",
-    "common": "ViviAgent シリーズには、用途に合わせて選べる 4 つのアプリがあります。ここでは ViviPi を例に、メールの送受信、パソコンの操作、複数の VOS ホストの管理をご紹介します。",
+    "common": "ViviAgent は用途に合わせて 4 つのアプリから選べます。メールの送受信やパソコンの操作、VOS ホストの切り替え方をご紹介します。",
     "choose": "自分に合う ViviAgent を選ぶ",
     "connect": "タブを切り替えて、それぞれのエージェントの使い方をご覧ください。",
     "local": "手元の機器でモデルを実行",
@@ -303,11 +302,6 @@ window.vaiLocales = {
         "パソコン操作",
         "声や文字でパソコンの操作を依頼",
         "MiniSkydive と Freefall には、それぞれ別の画像認識モデルと音声認識サービスを設定できます。操作中は選択したモデルに画面の内容が送信されます。中断するには Esc キーを押します。"
-      ],
-      "agent-hosts": [
-        "ホスト管理",
-        "複数の VOS ホストからアプリやモデルを検索",
-        "各ホストの接続状況を確認し、ホスト名をクリックすると、利用できるアプリやモデルが表示されます。サービスに問題があれば、エージェントに調査を依頼し、提案を確認してから修復を許可できます。"
       ],
       "code-chat": [
         "ViviCode",
@@ -410,7 +404,8 @@ window.vaiLocales = {
     "lan": {
       "title": "사이드바에서 VOS 호스트 전환하기",
       "body": "데스크톱 앱이 같은 네트워크에 있는 VOS 호스트를 자동으로 찾습니다. 추가할 호스트를 선택하고 로그인하세요. 왼쪽 사이드바에서 호스트를 클릭하면 오른쪽에 해당 호스트의 VOS 화면이 열립니다. IP 주소가 바뀌어도 인증서를 확인한 뒤 자동으로 다시 연결합니다.",
-      "alt": "ViviChamber 왼쪽에 VOS 호스트 두 대가 표시되고 오른쪽에 Studio의 앱 관리 화면이 열린 모습"
+      "alt": "ViviChamber 왼쪽에 VOS 호스트 두 대가 표시되고 오른쪽에 Studio의 앱 관리 화면이 열린 모습",
+      "label": "호스트 관리"
     },
     "title": "VAI 앱 소개 및 다운로드 · VIVIBIT",
     "meta": "VIVIBIT 하드웨어와 VOS 앱을 살펴보세요. ViviHarness, ViviCode, ViviChamber, ViviPi를 다운로드하고 사용법을 확인할 수 있습니다.",
@@ -423,7 +418,7 @@ window.vaiLocales = {
     "get": "다운로드 ↓",
     "explore": "앱 살펴보기 ›",
     "desktop": "ViviAgent",
-    "common": "ViviAgent 제품군은 네 가지 앱으로 구성됩니다. 아래에서는 ViviPi로 메일을 주고받고 컴퓨터를 조작하거나 여러 VOS 호스트를 관리하는 방법을 소개합니다.",
+    "common": "ViviAgent 앱 네 가지 중 업무에 맞는 앱을 선택하세요. 메일을 주고받고 컴퓨터를 제어하거나 VOS 호스트를 전환하는 방법을 살펴보세요.",
     "choose": "나에게 맞는 ViviAgent 찾기",
     "connect": "아래 탭에서 에이전트별로 어떤 일을 맡길 수 있는지 살펴보세요.",
     "local": "내 기기에서 모델 실행하기",
@@ -474,11 +469,6 @@ window.vaiLocales = {
         "컴퓨터 제어",
         "말이나 글로 컴퓨터에 할 일 지시하기",
         "MiniSkydive와 Freefall에서 사용할 비전 모델과 음성 인식 서비스를 각각 선택하세요. 제어를 시작하면 선택한 모델에 화면이 전송됩니다. 작업을 멈추려면 Esc 키를 누르세요."
-      ],
-      "agent-hosts": [
-        "호스트 관리",
-        "여러 VOS 호스트에서 앱과 모델 찾기",
-        "호스트별 연결 상태를 확인하고, 호스트 이름을 눌러 앱과 모델 목록을 펼쳐 보세요. 검색으로 바로 찾을 수도 있습니다. 서비스에 문제가 생기면 에이전트에게 원인을 물어보고 복구 방법을 검토한 뒤 승인하세요."
       ],
       "code-chat": [
         "ViviCode",
@@ -581,7 +571,8 @@ window.vaiLocales = {
     "lan": {
       "title": "Переключайтесь между хостами VOS на боковой панели",
       "body": "Настольное приложение само найдёт хосты VOS в локальной сети. Чтобы добавить хост, выберите его и войдите в систему. Выберите хост слева, и справа откроется его интерфейс VOS. Если IP-адрес изменится, приложение проверит сертификат хоста и автоматически восстановит соединение.",
-      "alt": "В окне ViviChamber слева видны два хоста VOS, справа открыта страница управления приложениями на хосте Studio"
+      "alt": "В окне ViviChamber слева видны два хоста VOS, справа открыта страница управления приложениями на хосте Studio",
+      "label": "Хосты VOS"
     },
     "title": "Приложения и загрузки VAI · VIVIBIT",
     "meta": "Познакомьтесь с устройствами VIVIBIT и приложениями VOS. Скачайте ViviHarness, ViviCode, ViviChamber или ViviPi и узнайте, как начать работу.",
@@ -594,7 +585,7 @@ window.vaiLocales = {
     "get": "Скачать ↓",
     "explore": "Приложения ›",
     "desktop": "ViviAgent",
-    "common": "В линейке ViviAgent четыре приложения. На примере ViviPi покажем, как работать с почтой, управлять компьютером и несколькими хостами VOS.",
+    "common": "В линейке ViviAgent четыре приложения. Узнайте, как работать с почтой, управлять компьютером и переключаться между хостами VOS.",
     "choose": "Выберите свой ViviAgent",
     "connect": "Выберите вкладку, чтобы узнать, какие задачи можно поручить агенту.",
     "local": "Модели на вашем устройстве",
@@ -645,11 +636,6 @@ window.vaiLocales = {
         "Управление ПК",
         "Давайте команды голосом или с клавиатуры",
         "Для MiniSkydive и Freefall можно по отдельности выбрать модель для анализа изображений и сервис распознавания речи. Пока агент управляет компьютером, выбранная модель получает снимки экрана. Чтобы прервать задачу, нажмите Esc."
-      ],
-      "agent-hosts": [
-        "Хосты VOS",
-        "Ищите приложения и модели сразу на нескольких хостах",
-        "Проверьте, какие хосты подключены. Воспользуйтесь поиском или нажмите на имя хоста, чтобы увидеть его приложения и модели. Если сервис не работает, попросите агента найти причину и решите, применять ли предложенное исправление."
       ],
       "code-chat": [
         "ViviCode",
@@ -751,7 +737,8 @@ window.vaiLocales = {
     "lan": {
       "title": "從側邊欄切換 VOS 主機",
       "body": "桌面版會自動找出區域網路上的 VOS 主機。選擇想連線的主機，登入後即可儲存連線設定。點選左側的主機名稱，右側就會開啟該主機的 VOS 頁面。若 IP 位址變更，用戶端會在確認憑證相符後自動重新連線。",
-      "alt": "ViviChamber 左側列出兩台 VOS 主機，右側顯示 Studio 的應用程式管理頁面"
+      "alt": "ViviChamber 左側列出兩台 VOS 主機，右側顯示 Studio 的應用程式管理頁面",
+      "label": "主機管理"
     },
     "language": "語言",
     "auto": "使用瀏覽器的語言",
@@ -781,7 +768,7 @@ window.vaiLocales = {
     "get": "下載 ↓",
     "explore": "瀏覽應用程式 ›",
     "desktop": "ViviAgent",
-    "common": "ViviAgent 系列共有四款應用程式。以下以 ViviPi 為例，示範如何收發郵件、操作電腦，以及管理多台 VOS 主機。",
+    "common": "ViviAgent 系列提供四款應用程式。看看如何收發郵件、操作電腦，以及從側邊欄切換 VOS 主機。",
     "choose": "挑選適合你的 ViviAgent",
     "connect": "切換下方頁籤，看看哪一款 AI 助理最適合你的工作。",
     "local": "在自己的主機上執行推論",
@@ -815,11 +802,6 @@ window.vaiLocales = {
         "桌面操控",
         "用語音或文字請 AI 操作電腦",
         "你可以分別為 MiniSkydive 和 Freefall 選擇視覺模型與語音辨識服務。啟用桌面操控後，系統會將螢幕畫面傳送給所選的模型。按 Esc 即可中斷操作。"
-      ],
-      "agent-hosts": [
-        "主機管理",
-        "一次搜尋多台 VOS 主機上的應用程式與模型",
-        "加入主機後，就能查看各台主機的連線狀態。你可以直接搜尋，也可以展開個別主機的清單。服務發生異常時，先請 AI 找出原因，再決定是否採用建議的修復方式。"
       ],
       "code-chat": [
         "ViviCode",
