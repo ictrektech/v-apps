@@ -1,9 +1,9 @@
 window.vaiLocales = {
   "zh-CN": {
     "connectBody": "用 iPhone 或 iPad 查看设备状态、管理文件，还能在设备间快速传输文件。",
-    "connectStore": "在 App Store 下载",
-    "connectAndroid": "Android 暂未开放",
-    "connectShots": ["设备概览", "文件管理", "快速传输"],
+    "connectStore": "下载 iOS 版",
+    "connectAndroid": "暂未开放下载",
+    "connectShots": ["设备概览", "发现设备", "浏览文件"],
     "lan": {
       "title": "在侧边栏切换 VOS 主机",
       "body": "桌面端会自动发现局域网内的 VOS 主机。选择要添加的主机，登录后保存即可。点击左侧的主机名，就能在右侧打开它的 VOS 页面。即使 IP 地址变了，客户端也会在核验证书后自动重连。",
@@ -31,9 +31,9 @@ window.vaiLocales = {
   },
   "en": {
     "connectBody": "Check device status, manage files and transfer them between devices from your iPhone or iPad.",
-    "connectStore": "Download on the App Store",
-    "connectAndroid": "Android not yet available",
-    "connectShots": ["Device overview", "File management", "Quick Transfer"],
+    "connectStore": "Download for iOS",
+    "connectAndroid": "Not yet available",
+    "connectShots": ["Device overview", "Discover devices", "Browse files"],
     "lan": {
       "title": "Switch VOS hosts from the sidebar",
       "body": "The desktop app automatically finds VOS hosts on your local network. Choose a host and sign in to add it. Click a host in the sidebar to open its VOS dashboard on the right. If its IP address changes, the app verifies the host’s certificate and reconnects automatically.",
@@ -61,9 +61,9 @@ window.vaiLocales = {
   },
   "fr": {
     "connectBody": "Depuis votre iPhone ou iPad, consultez l’état de vos appareils, gérez vos fichiers et transférez-les rapidement d’un appareil à l’autre.",
-    "connectStore": "Télécharger dans l’App Store",
-    "connectAndroid": "Android pas encore disponible",
-    "connectShots": ["État de l’appareil", "Gestion des fichiers", "Transfert rapide"],
+    "connectStore": "Télécharger sur iOS",
+    "connectAndroid": "Pas encore disponible",
+    "connectShots": ["État de l’appareil", "Détection des appareils", "Parcourir les fichiers"],
     "lan": {
       "title": "Passez d’un hôte VOS à l’autre depuis la barre latérale",
       "body": "L’application de bureau détecte automatiquement les hôtes VOS du réseau local. Pour ajouter un hôte, sélectionnez-le et connectez-vous. Cliquez sur un hôte à gauche pour afficher son interface VOS à droite. Si son adresse IP change, l’application vérifie son certificat et se reconnecte automatiquement.",
@@ -229,9 +229,9 @@ window.vaiLocales = {
   },
   "ja": {
     "connectBody": "iPhone や iPad でデバイスの状態を確認したり、ファイルを管理したりできます。デバイス間のファイル転送もスムーズです。",
-    "connectStore": "App Store でダウンロード",
-    "connectAndroid": "Android 版は準備中です",
-    "connectShots": ["デバイスの概要", "ファイル管理", "クイック転送"],
+    "connectStore": "iOS 版を入手",
+    "connectAndroid": "準備中",
+    "connectShots": ["デバイスの概要", "デバイスの検出", "ファイル一覧"],
     "lan": {
       "title": "サイドバーから VOS ホストを切り替え",
       "body": "デスクトップ版では、同じネットワーク上の VOS ホストが自動で見つかります。使いたいホストを選び、ログインして追加します。左のサイドバーでホストを選ぶと、右側にそのホストの VOS 画面が開きます。IP アドレスが変わっても、証明書を確認して自動で再接続します。",
@@ -399,9 +399,9 @@ window.vaiLocales = {
   },
   "ko": {
     "connectBody": "iPhone이나 iPad에서 기기 상태를 확인하고 파일을 관리하세요. 기기 간에 파일도 빠르게 주고받을 수 있습니다.",
-    "connectStore": "App Store에서 다운로드",
-    "connectAndroid": "Android 버전 준비 중",
-    "connectShots": ["기기 개요", "파일 관리", "빠른 전송"],
+    "connectStore": "iOS용 다운로드",
+    "connectAndroid": "출시 준비 중",
+    "connectShots": ["기기 개요", "기기 검색", "파일 목록"],
     "lan": {
       "title": "사이드바에서 VOS 호스트 전환하기",
       "body": "데스크톱 앱이 같은 네트워크에 있는 VOS 호스트를 자동으로 찾습니다. 추가할 호스트를 선택하고 로그인하세요. 왼쪽 사이드바에서 호스트를 클릭하면 오른쪽에 해당 호스트의 VOS 화면이 열립니다. IP 주소가 바뀌어도 인증서를 확인한 뒤 자동으로 다시 연결합니다.",
@@ -569,9 +569,9 @@ window.vaiLocales = {
   },
   "ru": {
     "connectBody": "Следите за состоянием устройств, управляйте файлами и быстро передавайте их между устройствами с iPhone или iPad.",
-    "connectStore": "Загрузить в App Store",
-    "connectAndroid": "Версия для Android пока недоступна",
-    "connectShots": ["Обзор устройства", "Управление файлами", "Быстрая передача"],
+    "connectStore": "Скачать для iOS",
+    "connectAndroid": "Пока недоступно",
+    "connectShots": ["Обзор устройства", "Поиск устройств", "Просмотр файлов"],
     "lan": {
       "title": "Переключайтесь между хостами VOS на боковой панели",
       "body": "Настольное приложение само найдёт хосты VOS в локальной сети. Чтобы добавить хост, выберите его и войдите в систему. Выберите хост слева, и справа откроется его интерфейс VOS. Если IP-адрес изменится, приложение проверит сертификат хоста и автоматически восстановит соединение.",
@@ -738,9 +738,9 @@ window.vaiLocales = {
   },
   "zh-TW": {
     "connectBody": "透過 iPhone 或 iPad 查看裝置狀態、管理檔案，還能在裝置間快速傳送檔案。",
-    "connectStore": "前往 App Store 下載",
-    "connectAndroid": "Android 版尚未開放下載",
-    "connectShots": ["裝置概覽", "檔案管理", "快速傳送"],
+    "connectStore": "下載 iOS 版",
+    "connectAndroid": "尚未開放下載",
+    "connectShots": ["裝置概覽", "尋找裝置", "瀏覽檔案"],
     "lan": {
       "title": "從側邊欄切換 VOS 主機",
       "body": "桌面版會自動找出區域網路上的 VOS 主機。選擇想連線的主機，登入後即可儲存連線設定。點選左側的主機名稱，右側就會開啟該主機的 VOS 頁面。若 IP 位址變更，用戶端會在確認憑證相符後自動重新連線。",

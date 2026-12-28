@@ -44,7 +44,7 @@
       else node.textContent = text
     }
     shots.forEach((button, i) => {
-      const alt = 'VIVIBIT Connect · ' + strings.connectShots[i]
+      const alt = 'VIVIBIT App · ' + strings.connectShots[i]
       button.querySelector('img').alt = alt
       button.setAttribute('aria-label', strings.enlarge + ' ' + alt)
     })
