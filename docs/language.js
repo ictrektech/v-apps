@@ -47,7 +47,7 @@
       const img = button.querySelector('img')
       const device = img.dataset.device
       if (device) img.src = 'vivibot/' + device + (lang.startsWith('zh') ? '-zh' : '-en') + '.webp'
-      const alt = device ? 'ViviBot · ' + (device === 'open' ? 'iPhone Duo' : 'iPhone') : 'VIVIBIT App · ' + strings.connectShots[i]
+      const alt = device ? 'ViviBot · ' + (device === 'open' ? strings.duoOpen : strings.duoFolded) : 'VIVIBIT App · ' + strings.connectShots[i]
       button.querySelector('img').alt = alt
       button.setAttribute('aria-label', strings.enlarge + ' ' + alt)
     })

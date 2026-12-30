@@ -83,7 +83,7 @@ function Gallery({items,en}){
    <strong>{pi?'/ V-Scheduler':key==='code-chat'?'@ V-Scheduler':'@ HybRAG'}</strong>{prompt}</blockquote>}
  {key==='vivibot' ? <>
  <a className="guide-link" href="#vivibot">ViviBot · iOS ↗</a>
- <div className="bot-preview">{[['duo','iPhone Duo'],['open','iPhone Duo'],['ipad','iPad']].map(([device,label])=>
+ <div className="bot-preview">{[['duo',t.duoFolded],['open',t.duoOpen],['ipad','iPad'],['iphone','iPhone']].map(([device,label])=>
  <div key={device}><Screenshot t={t} name={name} alt={'ViviBot · '+label} caption={label} src={'vivibot/'+device+(en?'-en':'-zh')+'.webp'}/></div>)}</div></> :
  <Screenshot {...{t,src,alt,name}} caption={items===desktop && key==="harness"?t.web:isShared?sampleApp+' · '+t.sample:null}/>}</>
 }
