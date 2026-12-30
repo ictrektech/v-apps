@@ -1,5 +1,10 @@
 window.vaiLocales = {
   "zh-CN": {
+    "botTitle": "在侧边栏与 ViviBot 对话",
+    "botBody": "从侧边栏打开 ViviBot，引用当前对话。也可以在 iPhone 或 iPad 上连接 VOS、OpenBot 或 Token Mesh。",
+    "botMobile": "在 iPhone 或 iPad 上安排本周计划、起草邮件、整理笔记。",
+    "botStore": "即将上架",
+    "botPrivacy": "隐私政策",
     "desktopLink": "ViviAgent 桌面版",
     "connectBody": "用 iPhone 或 iPad 查看设备状态、管理文件，还能在设备间快速传输文件。",
     "connectStore": "下载 iOS 版",
@@ -32,6 +37,11 @@ window.vaiLocales = {
     "web": "VOS 网页版"
   },
   "en": {
+    "botTitle": "Talk to ViviBot in the sidebar",
+    "botBody": "Open ViviBot from the sidebar and quote the current conversation. On iPhone or iPad, connect to VOS, OpenBot or Token Mesh.",
+    "botMobile": "Plan your week, draft emails and organize notes on iPhone or iPad.",
+    "botStore": "Coming soon",
+    "botPrivacy": "Privacy policy",
     "desktopLink": "ViviAgent for desktop",
     "connectBody": "Check device status, manage files and transfer them between devices from your iPhone or iPad.",
     "connectStore": "Download for iOS",
@@ -64,6 +74,11 @@ window.vaiLocales = {
     "web": "VOS web interface"
   },
   "fr": {
+    "botTitle": "Discutez avec ViviBot dans la barre latérale",
+    "botBody": "Citez la conversation en cours depuis la barre latérale. Sur iPhone ou iPad, connectez-vous à VOS, OpenBot ou Token Mesh.",
+    "botMobile": "Planifiez la semaine, rédigez vos e-mails et organisez vos notes sur iPhone ou iPad.",
+    "botStore": "Bientôt disponible",
+    "botPrivacy": "Confidentialité",
     "desktopLink": "ViviAgent pour ordinateur",
     "connectBody": "Depuis votre iPhone ou iPad, consultez l’état de vos appareils, gérez vos fichiers et transférez-les rapidement d’un appareil à l’autre.",
     "connectStore": "Télécharger sur iOS",
@@ -229,6 +244,11 @@ window.vaiLocales = {
     "web": "Interface web de VOS"
   },
   "ja": {
+    "botTitle": "サイドバーで ViviBot と会話",
+    "botBody": "サイドバーから現在の会話を引用。iPhone や iPad から VOS、OpenBot、Token Mesh に接続できます。",
+    "botMobile": "iPhone や iPad で週間計画を立て、メールの下書きやメモを整理できます。",
+    "botStore": "近日公開",
+    "botPrivacy": "プライバシーポリシー",
     "desktopLink": "ViviAgent デスクトップ版",
     "connectBody": "iPhone や iPad でデバイスの状態を確認したり、ファイルを管理したりできます。デバイス間のファイル転送もスムーズです。",
     "connectStore": "iOS 版を入手",
@@ -396,6 +416,11 @@ window.vaiLocales = {
     "web": "VOS ブラウザー版"
   },
   "ko": {
+    "botTitle": "사이드바에서 ViviBot과 대화하기",
+    "botBody": "현재 대화를 인용하세요. iPhone이나 iPad에서는 VOS, OpenBot 또는 Token Mesh에 연결할 수 있습니다.",
+    "botMobile": "iPhone이나 iPad에서 주간 계획을 세우고 이메일 초안을 작성하고 메모를 정리하세요.",
+    "botStore": "출시 예정",
+    "botPrivacy": "개인정보 처리방침",
     "desktopLink": "ViviAgent 데스크톱 버전",
     "connectBody": "iPhone이나 iPad에서 기기 상태를 확인하고 파일을 관리하세요. 기기 간에 파일도 빠르게 주고받을 수 있습니다.",
     "connectStore": "iOS용 다운로드",
@@ -563,6 +588,11 @@ window.vaiLocales = {
     "web": "VOS 웹 화면"
   },
   "ru": {
+    "botTitle": "ViviBot на боковой панели",
+    "botBody": "Цитируйте текущую беседу на боковой панели. На iPhone и iPad можно подключиться к VOS, OpenBot или Token Mesh.",
+    "botMobile": "Планируйте неделю, пишите письма и упорядочивайте заметки на iPhone и iPad.",
+    "botStore": "Скоро",
+    "botPrivacy": "Конфиденциальность",
     "desktopLink": "ViviAgent для компьютера",
     "connectBody": "Следите за состоянием устройств, управляйте файлами и быстро передавайте их между устройствами с iPhone или iPad.",
     "connectStore": "Скачать для iOS",
@@ -729,6 +759,11 @@ window.vaiLocales = {
     "web": "Веб-интерфейс VOS"
   },
   "zh-TW": {
+    "botTitle": "在側邊欄與 ViviBot 對話",
+    "botBody": "從側邊欄開啟 ViviBot，引用目前對話。也能在 iPhone 或 iPad 上連接 VOS、OpenBot 或 Token Mesh。",
+    "botMobile": "用 iPhone 或 iPad 規劃行程、草擬郵件和整理筆記。",
+    "botStore": "即將上架",
+    "botPrivacy": "隱私政策",
     "desktopLink": "ViviAgent 桌面版",
     "connectBody": "透過 iPhone 或 iPad 查看裝置狀態、管理檔案，還能在裝置間快速傳送檔案。",
     "connectStore": "下載 iOS 版",

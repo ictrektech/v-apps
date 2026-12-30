@@ -21,3 +21,7 @@ ViviAgent 的局域网主机介绍位于 #shared 的「VOS 主机」标签页，
 ViviAgent 系列包括 ViviHarness、ViviCode、ViviChamber 和 ViviPi。ViviHarness 排在 Agent 展示和下载区首位，采用 VOS 网页版截图。按最新正式发布逐项匹配 ViviHarness-<版本>-mac-arm64.dmg、-win-x64.exe 和 ViviHarness_<版本>_pull.tar，兼容旧名 v-harness。缺失的平台显示暂无下载文件，刷新页面后自动获取新链接。
 
 各语言的文案按当地用户的习惯独立撰写，保留产品名称、操作含义和权限提示。繁体中文采用台湾常用词汇与句式，避免直接转换简体字。示例提问采用当地用户实际会向助手提出请求的说法。更新后检查七种语言在手机和桌面上的显示效果。
+
+### Mobile downloads
+
+The #connect section presents VIVIBIT App and ViviBot side by side above 960 px and stacks them on narrower screens. Keep the ViviBot tab and download block in sync with the iOS simulator captures in docs/vivibot. Change botStore in all seven locales and the default Chinese label when the App Store listing becomes public.

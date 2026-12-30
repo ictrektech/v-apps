@@ -209,3 +209,29 @@ article div a[href]::after{content:" ↓"}
 #connect .desktop-link:hover{background:white;color:#004893}
 #connect .desktop-link svg{width:18px;fill:none}
 @media(prefers-reduced-motion:reduce){#connect .desktop-link{transition:none}}
+
+/* Mobile downloads share rows for equal heading, action and image alignment. */
+#connect .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;text-align:center;align-items:stretch}
+.mobile-product{min-width:0;display:grid;grid-row:span 4;grid-template-rows:subgrid;padding-inline:5%}
+.mobile-product+.mobile-product{border-left:1px solid #374d7226;scroll-margin-top:90px}
+.connect-copy{display:contents}
+.connect-brand{justify-content:center}
+.connect-brand img{border-radius:23%}
+.connect-copy p{margin:18px auto 26px;max-width:420px}
+#connect .actions{width:100%;margin:auto}
+.connect-shots,.bot-shots{width:min(100%,500px);margin:52px auto 10px}
+.bot-shots{display:grid;align-items:center;grid-template-columns:repeat(10,1fr);padding:0 3%}
+.bot-shots button{grid-row:1;background:#101521;padding:2%;border-radius:7% / 10%;box-shadow:0 0 0 2px #99a5b3,0 22px 36px -12px #172d5e54}
+.bot-shots button:first-child{grid-column:2/-1;rotate:4deg}
+.bot-shots button:first-child img{border-radius:5% / 7%}
+.bot-shots button:last-child{grid-column:1/5;rotate:-6deg;padding:3%;border-radius:15% / 7%}
+.bot-shots button:last-child img{border-radius:13% / 6%}
+.bot-preview{display:grid;grid-template-columns:1fr 1.7fr 1.1fr;align-items:end;max-width:1140px;margin:40px auto 0;gap:20px}
+@media(max-width:960px){
+ #connect .wrap{grid-template-columns:minmax(0,1fr);row-gap:0}
+ .mobile-product{display:block;padding-inline:0}
+ .mobile-product+.mobile-product{border:0;border-top:1px solid #374d7226;margin-top:52px;padding-top:48px}
+ .bot-preview{grid-template-columns:1fr;max-width:520px}
+ .bot-preview>div:not(:nth-child(2)){max-width:310px;margin:auto}
+}
+@media(max-width:480px){#shared [role=radio]{white-space:normal;font-size:clamp(10px,2.6vw,12px);padding-inline:0;line-height:1.1}}

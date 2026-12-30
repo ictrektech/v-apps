@@ -64,7 +64,7 @@ function Gallery({items,en}){
  const t=window.vaiLocales[locale]
  const group=isShared?t.shared:isPlatform?t.platform:document.querySelector('#apps h2').textContent
  const localized=t.items?items.map(([id])=>[id,...t.items[id]]):en?items.map(([id])=>[id,...translations[id]]):[...items]
- if(isShared) localized.push(['agent-lan',t.lan.label,t.lan.title,t.lan.body])
+ if(isShared) localized.push(['agent-lan',t.lan.label,t.lan.title,t.lan.body],['vivibot','ViviBot',t.botTitle,t.botBody])
  const apps=items===desktop?localized.map(([id,label,...rest])=>[id,id==='harness'?'ViviHarness':label,...rest]):localized
  const [key,set]=useState(apps[0][0])
  const pi=key==='pi-workspace'
@@ -76,12 +76,16 @@ function Gallery({items,en}){
  return <>
  {isPlatform ? <div className="scenes" role="group" aria-label={group}>
  {apps.map(([id,label,title])=><button key={id} aria-pressed={key===id} onClick={()=>set(id)}>{label}<span>{title.split(' · ')[0]}</span></button>)}
- </div> : <SegmentedControl style={{"--lg-tab-width":isShared?"clamp(84px, 30vw, 130px)":"clamp(68px, 22vw, 130px)"}} aria-label={group} size={matchMedia("(max-width: 600px)").matches?"sm":"lg"} value={key} onValueChange={set} items={apps.map(([value,label])=>({value,label}))}/>}
+ </div> : <SegmentedControl style={{"--lg-tab-width":isShared?"clamp(62px, 22vw, 130px)":"clamp(68px, 22vw, 130px)"}} aria-label={group} size={matchMedia("(max-width: 600px)").matches?"sm":"lg"} value={key} onValueChange={set} items={apps.map(([value,label])=>({value,label}))}/>}
  <h3>{title}</h3><p>{body}{items===desktop && chapters[name] && <> <GuideLink name={name} en={en}/></>}</p>
  {prompt && <blockquote>
    <span className="example-label">{t.example} · {pi ? t.ocr : key==='code-chat' ? t.check : t.notes}</span>
    <strong>{pi?'/ V-Scheduler':key==='code-chat'?'@ V-Scheduler':'@ HybRAG'}</strong>{prompt}</blockquote>}
- <Screenshot {...{t,src,alt,name}} caption={items===desktop && key==="harness"?t.web:isShared?sampleApp+' · '+t.sample:null}/></>
+ {key==='vivibot' ? <>
+ <a className="guide-link" href="#vivibot">ViviBot · iOS ↗</a>
+ <div className="bot-preview">{[['duo','iPhone Duo'],['open','iPhone Duo'],['ipad','iPad']].map(([device,label])=>
+ <div key={device}><Screenshot t={t} name={name} alt={'ViviBot · '+label} caption={label} src={'vivibot/'+device+(en?'-en':'-zh')+'.webp'}/></div>)}</div></> :
+ <Screenshot {...{t,src,alt,name}} caption={items===desktop && key==="harness"?t.web:isShared?sampleApp+' · '+t.sample:null}/>}</>
 }
 
 function Screenshot({t,src,alt,name,caption}){
