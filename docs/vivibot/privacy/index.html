@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ViviBot 隐私政策草案 · Privacy Policy Draft | VIVIBIT</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f8fb;--ink:#162c41;--link:#075e9b;--line:#d4dfe8}
+@media(prefers-color-scheme:dark){:root{--paper:#0f1c28;--ink:#e6edf6;--link:#89d1ff;--line:#384958}}
+body{max-width:44rem;margin:auto;padding:1.5rem 6vw 5rem;background:var(--paper);color:var(--ink);font:1.05rem/1.8 system-ui,sans-serif;overflow-wrap:anywhere}
+nav,header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding-bottom:1rem;border-bottom:1px solid var(--line)}a{color:var(--link);text-underline-offset:.25em}
+header{margin-top:2.75rem;color:var(--link);font-weight:600}h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.2;margin:.6em 0}h2{font-size:1.23rem;margin:2em 0 .4em}p{margin:.4em 0 1rem}
+section{padding-bottom:2rem;border-bottom:1px solid var(--line)}[lang=en]{line-height:1.65}
+</style></head><body>
+<nav><a href="/">VIVIBIT / VAI</a><a href="#en" lang="en">Read in English ↓</a></nav>
+<main>
+<section id="zh">
+<header><span>ViviBot · 供审阅的草案</span><time datetime="2026-12-30">2026 年 12 月 30 日</time></header>
+<h1>ViviBot 隐私政策</h1>
+<p>本草案说明 Vivibit Inc. 提供的 ViviBot 在 iOS、VOS 和桌面应用中如何处理信息。它尚未生效。发送消息前，请先查看对话顶部的连接位置。</p>
+<h2>谁会收到对话内容？</h2>
+<p><strong>当前桌面 Agent。</strong>选择本机应用后，任务交给该应用配置的 Agent。它可能使用在线模型和你授权的工具。本机执行也可能需要联网。点击“引用当前对话”会将当前界面可读取的对话片段放入草稿。发送前可修改或删除，发送后所选服务也会收到摘录。</p>
+<p><strong>直连服务。</strong>选择 OpenBot 后，消息发往你指定的服务和会话。选择 Token Mesh 或 OpenCode 直接问答时，应用会请求模型目录，并在发送时附上近期对话，以便模型理解上下文。服务可能记录请求、网络地址和用量，并按账户规则计费。请先了解所选服务和模型提供方的数据处理方式。</p>
+<p><strong>VOS 配对。</strong>请求先到你选择的 NAS，再由 NAS 调用配置好的服务。NAS 使用 VOS 账户标识区分用户。获授权的设备能查看该账户的任务和回复，也能使用已连接的服务。请仅授权可信设备。</p>
+<h2>密钥和记录保存在哪里？</h2>
+<p>iOS 将连接信息和密钥保存在本机钥匙串，直接问答记录保留在应用内存中。桌面端通过操作系统加密服务保存连接和聊天记录。打开 Console 创建密钥时，登录过程在浏览器中完成，网页登录不会自动把密钥同步到其他设备。</p>
+<p>VOS 将服务凭据、任务、回复和配对记录保存在 NAS 的应用数据库中。请限制管理员和备份访问。配对令牌在服务器端保存为摘要，授权最长 90 天。设备通过令牌调用服务，无需取得 NAS 上的模型密钥。新任务提交时，服务器会清理该用户超过 30 天的已结束任务。未提交新任务时，记录可能保留更久。</p>
+<h2>如何停止访问或删除信息？</h2>
+<p>在连接设置中选择“断开连接”可移除对应的本地配置。在 VOS 删除连接还会清除该连接的任务记录。要停用丢失设备，请在 VOS 设备菜单中撤销授权。已经提交的任务可能继续运行。要使 API Key 失效，请在签发平台撤销。设备上的操作不会删除第三方服务保存的记录或已存在的备份，请分别联系服务商或 NAS 管理员。</p>
+<h2>联系我们</h2>
+<p>如需查询、更正、删除信息或反馈隐私问题，请联系 <a href="mailto:jianxin.hu@ictrek.com">jianxin.hu@ictrek.com</a>。请说明平台和连接方式，切勿发送密码、密钥、令牌或私人对话全文。</p>
+</section>
+<section id="en" lang="en">
+<header><span>ViviBot · Draft for review</span><a href="#zh">中文 ↑</a></header>
+<h1>ViviBot Privacy Policy</h1>
+<p>This draft dated December 30, 2026 describes how ViviBot by Vivibit Inc. handles information on iOS, VOS and desktop. It is not yet in effect. Check the selected connection at the top of the chat before sending.</p>
+<h2>Who receives your conversation?</h2>
+<p><strong>Desktop agent.</strong> Local tasks use the host application's configured agent, which may call online models and tools you have authorized. Choosing “Quote current conversation” puts an excerpt from the current view into your draft. You can edit or remove it before sending. Any excerpt you send goes to the selected service.</p>
+<p><strong>Direct connections.</strong> OpenBot receives messages in the service and conversation you specify. For Token Mesh and OpenCode chat, the app requests a model list and includes recent messages for context when you send. Providers may log requests, network addresses and usage, and may charge your account. Review the policies of your service and model providers.</p>
+<p><strong>VOS pairing.</strong> Your NAS receives the request and calls the configured service. VOS account identifiers separate users. Authorized devices can read that account’s tasks and replies and use its connections. Pair only devices you trust.</p>
+<h2>Where are keys and messages stored?</h2>
+<p>iOS stores connection details and keys in the device Keychain and holds direct chat history in memory. Desktop uses operating system encryption for saved connections and chat history. Console sign-in for key creation happens in your browser. Signing in does not automatically copy keys across devices.</p>
+<p>VOS stores service credentials, tasks, replies and pairing records in the NAS app database. Restrict access to administration and backups. The server stores a digest of each pairing token. Grants last up to 90 days. Paired devices can use services without receiving the NAS model keys. Submitting a new task clears that user’s finished tasks older than 30 days. Without new tasks, records can remain longer.</p>
+<h2>How can you stop access or remove data?</h2>
+<p>Disconnect in settings to remove the local configuration. Deleting a VOS connection also removes its task history. Revoke a lost device in the VOS device menu. Previously submitted tasks may continue. Revoke an API key at its issuer to invalidate it. These actions do not erase provider records or existing backups. Contact the provider or NAS administrator separately.</p>
+<h2>Contact</h2>
+<p>For access, correction, deletion or privacy questions, contact <a href="mailto:jianxin.hu@ictrek.com">jianxin.hu@ictrek.com</a>. Include the platform and connection type. Never send passwords, API keys, device tokens or full private conversations.</p>
+</section></main></body></html>
